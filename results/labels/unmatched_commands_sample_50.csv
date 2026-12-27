@@ -1,0 +1,51 @@
+session_id,seq,cmd_clean
+ecf99ca4089b,2,
+8c9079cec8cb,9,exit
+7ec9cfae1b3b,11,cd sys
+79103d96603a,4,"Accept-Language: en-US,en;q=0.9"
+3515432fe40e,5,Enter new UNIX <REDACTED-PASSWORD>: 
+e0370b804d8e,1,"User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 13_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/IP_86a52aa0fe Safari/537.36"
+7065b22af0dd,1,cat /etc/issue
+3184f23e2ac3,1,echo 1 > /dev/null && cat /bin/echo
+ffdd30ec36aa,5,admin
+a1be53a51f89,1,echo 1 > /dev/null && cat /bin/echo
+6a19171eba00,3,head -c 3716336 > /tmp/uhp8fYYtfx
+9842f3f6ae9b,5,ps
+dbc6f4f04553,1,
+ec18e933d035,5,Enter new UNIX <REDACTED-PASSWORD>: 
+9842f3f6ae9b,9,nano
+d0ae49959222,4,echo 1 > /dev/null && cat /bin/echoQtd#0000
+356924ff5cab,5,Max-Forwards: 70
+cd046047101b,5,Enter new UNIX <REDACTED-PASSWORD>: 
+9c89c622ff33,2,Accept: */*
+6a19171eba00,5,>A@/`'8
+a930caf8b292,7,Contact: <sip:nm@nm>
+bc730024d18f,2,ps aux
+20b723645338,1,"User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 13_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/IP_86a52aa0fe Safari/537.36"
+d31a81504bc3,5,Enter new UNIX <REDACTED-PASSWORD>: 
+6a19171eba00,1,echo 1 > /dev/null && cat /bin/echo
+356924ff5cab,9,
+9c89c622ff33,4,
+6a19171eba00,4,echo 1 > /dev/null && cat /bin/echoQtd#0000
+a930caf8b292,8,Accept: application/sdp
+ae9302c6283d,5,Enter new UNIX <REDACTED-PASSWORD>: 
+6d425447c6fe,12,touch test
+bc730024d18f,4,ip add
+356924ff5cab,4,CSeq: 42 OPTIONS
+fa630a58744d,3,Accept-Encoding: gzip
+20b723645338,3,Accept-Encoding: gzip
+c1e43586b18d,7,Contact: <sip:nm@nm>
+4452f2729b5c,1,"User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 13_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/IP_86a52aa0fe Safari/537.36"
+4452f2729b5c,3,Accept-Encoding: gzip
+2757fb3c17ce,2,
+fa630a58744d,4,
+f4cff8c1511a,5,Enter new UNIX <REDACTED-PASSWORD>: 
+12950270167d,3,head -c 3800636 > /tmp/aFApGMrfYx
+bac5afbc754c,3,head -c 3716336 > /tmp/JfOcxg2BIm
+50fe8d949c4c,5,A@'8
+a930caf8b292,5,Max-Forwards: 70
+12950270167d,1,echo 1 > /dev/null && cat /bin/echo
+7ec9cfae1b3b,10,cd /
+65f0a934400c,4,exit
+8cd3040ec1be,5,Enter new UNIX <REDACTED-PASSWORD>: 
+fdf8fc670bd2,5,Enter new UNIX <REDACTED-PASSWORD>: 

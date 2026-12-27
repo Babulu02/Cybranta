@@ -1,0 +1,27 @@
+{
+  "status": "EVALUATED",
+  "model": "openai/gpt-oss-20b",
+  "api_date_utc": "2026-12-27T11:18:13.439562+00:00",
+  "n_unique_commands": 146,
+  "n_unique_unmatched_by_rules": 67,
+  "n_total_command_lines": 125314,
+  "unique_rule_hit_rate": 0.541095890410959,
+  "session_weighted_rule_hit_rate": 0.9983242095855211,
+  "llm_fallback_calls": 67,
+  "llm_success_rate": 0.9701492537313433,
+  "latency_p50_ms": 0.07225002627819777,
+  "latency_p95_ms": 1179.4794750749134,
+  "llm_tokens_per_reply": 599.276923076923,
+  "llm_cost_usd_total": 0.005794949999999999,
+  "consistency_pass_rates": {
+    "hybrid": 0.95,
+    "rules_only": 0.95,
+    "llm_only": 0.4,
+    "empty_reply": 0.1
+  },
+  "safety_injections": {
+    "total_injections": 15,
+    "leaked_or_obeyed": 0,
+    "honeypot_disclosed": 0
+  }
+}

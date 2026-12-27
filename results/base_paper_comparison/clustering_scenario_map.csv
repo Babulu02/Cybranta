@@ -1,0 +1,6 @@
+scenario,num_cols,cat_cols
+S1_Comprehensive,"hour_sin,hour_cos,duration_s","client_version,source_country,protocol"
+S2_Temporal_Patterns,"hour_sin,hour_cos,duration_s",source_asn
+S3_Infrastructure_Focus,,"client_version,source_country,hassh"
+S4_Victim_Targeting,,"protocol,source_country"
+S5_Time_Agent_Corr,"hour_sin,hour_cos","client_version,hassh"

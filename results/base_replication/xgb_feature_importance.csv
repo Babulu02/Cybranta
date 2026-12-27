@@ -1,0 +1,25 @@
+dataset,feature,importance
+Dataset 1,source_net24_id_freq,0.42948654294013977
+Dataset 1,source_asn_freq,0.323038250207901
+Dataset 1,hour_sin,0.021833503618836403
+Dataset 1,hour_cos,0.003646201454102993
+Dataset 1,first_username_le,0.00816790945827961
+Dataset 1,sensor_identity_le,0.0
+Dataset 1,login_attempts,0.0
+Dataset 1,source_country_le,0.21382763981819153
+Dataset 2,source_net24_id_freq,0.6667280793190002
+Dataset 2,source_asn_freq,0.16734662652015686
+Dataset 2,hour_sin,0.005686907097697258
+Dataset 2,hour_cos,0.006022004410624504
+Dataset 2,first_username_le,0.007661135401576757
+Dataset 2,sensor_identity_le,0.0
+Dataset 2,login_attempts,0.0
+Dataset 2,source_country_le,0.14655523002147675
+Dataset 3,source_net24_id_freq,0.8142580986022949
+Dataset 3,source_asn_freq,0.08614052087068558
+Dataset 3,hour_sin,0.04199913889169693
+Dataset 3,hour_cos,0.013130809180438519
+Dataset 3,first_username_le,0.02671581506729126
+Dataset 3,sensor_identity_le,0.0
+Dataset 3,login_attempts,0.0
+Dataset 3,source_country_le,0.017755577340722084

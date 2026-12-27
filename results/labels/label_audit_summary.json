@@ -1,0 +1,18 @@
+{
+  "rules_version": "2.0.0",
+  "total_sessions": 201112,
+  "command_sessions_ml_scope": 115252,
+  "no_command_sessions_outside_ml": 85860,
+  "campaign_specific_classes_lt3_sources": [
+    "JUNK_INPUT"
+  ],
+  "closed_set_eligible_classes": [
+    "DISCOVERY",
+    "EXEC_CHECK",
+    "MANUAL_INTERACTIVE",
+    "RECON_PROTOCOL_PROBE",
+    "T1098_T1136",
+    "T1105"
+  ],
+  "unmatched_cmd_class_present": false
+}

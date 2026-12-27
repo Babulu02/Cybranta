@@ -1,0 +1,47 @@
+# Configuration matching the zero-circularity evaluation pipeline
+
+data:
+  dir: "AdaptiveRL-SSH-Honeypot-2026-v1.1/PHANTOMGRID-SSH-Honeypot-2026/data"
+  ml_scope: "commands > 0 (no-command sessions handled outside ML)"
+  min_sources_per_class: 3  # < 3 flagged as campaign-specific and excluded from closed-set ML
+
+labels:
+  rules_file: "rules/mitre_attack_rules.yaml"
+  version: "2.0.0"
+
+splits:
+  designs:
+    - "rolling_accept_any"    # 4 rolling-origin temporal folds (5 blocks)
+    - "rolling_root_only"     # 2 valid rolling-origin temporal folds
+    - "asn_accept_any"        # 4-fold StratifiedGroupKFold by source_asn
+
+features:
+  sets: ["full", "behaviour_only", "fingerprint_only"]
+  rare_min_freq: 20
+  top_k_country: 25
+
+baselines:
+  models: ["random_forest", "lightgbm", "xgboost", "catboost"]
+  group_bootstrap_resamples: 500
+
+cascade:
+  calibrators: ["raw", "temperature", "isotonic", "platt", "platt_prior_corrected"]
+  target_precisions: [0.90, 0.95, 0.99]
+  tau_grid: [0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.85, 0.90, 0.95]
+
+novelty:
+  umap:
+    n_neighbors: 15
+    min_dist: 0.05
+    n_components: 5
+  bootstrap_ari_resamples: 20
+  min_heldout_test_sessions: 100
+
+llm_router:
+  theta_default: 0.85
+  theta_grid: [0.50, 0.70, 0.85, 0.95, 1.00]
+  max_sessions: 500
+  manual_rating_sample: 150
+
+output:
+  results_dir: "results"

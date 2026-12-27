@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cascaded Open-Set Triage of SSH Honeypot Logs — PHANTOMGRID 2026</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <h1>Cascaded Open-Set Triage of SSH Honeypot Logs</h1>
+      <p class="subtitle">
+        Confidence-gated gradient boosting + UMAP/HDBSCAN residual discovery on the
+        PHANTOMGRID SSH Honeypot Dataset 2026 (v1.1), extending AlJuhaiman et al.,
+        <em>Electronics</em> 2026, 15, 2900.
+      </p>
+    </div>
+  </header>
+
+  <nav class="top-nav" aria-label="Dashboard sections">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#dataset">Dataset</a></li>
+        <li><a href="#labels">Labels</a></li>
+        <li><a href="#baselines">Baselines</a></li>
+        <li><a href="#cascade">Cascade</a></li>
+        <li><a href="#novelty">Novelty</a></li>
+        <li><a href="#explain">SHAP &amp; STIX</a></li>
+        <li><a href="#ablations">Ablations</a></li>
+        <li><a href="#llm-router">LLM Router</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#reproducibility">Reproducibility</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <!-- 1. Overview -->
+    <section id="overview">
+      <h2>1. Overview &amp; Cascade Architecture</h2>
+      <p>
+        This project evaluates a sequential confidence-gated triage pipeline on 81 days of
+        Cowrie SSH honeypot logs from PHANTOMGRID 2026 (v1.1). Unlike parallel tracks that cluster
+        all traffic, Stage&nbsp;1 classifies command-bearing sessions using strictly non-command
+        handshake, fingerprint, and timing features, while routing low-confidence residuals
+        (confidence &lt; &tau;) to Stage&nbsp;2 (UMAP + HDBSCAN) for analyst triage.
+      </p>
+      <p>
+        <strong>Research Question:</strong> Under strict zero-circularity features and
+        source-grouped temporal/ASN evaluation without test-set resampling, how accurately can
+        pre-command session metadata triage known SSH attack families, and when does a
+        confidence gate meaningfully reduce Stage&nbsp;2 clustering workload?
+      </p>
+      <div class="chart-box">
+        <svg viewBox="0 0 920 190" role="img" aria-label="Diagram of the cascaded open-set triage pipeline">
+          <title>Cascade Pipeline: Stage 0 rules to Stage 1 classifier, confidence gate, and Stage 2 UMAP+HDBSCAN</title>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="1.5" font-family="system-ui, sans-serif" font-size="12">
+            <rect x="10" y="55" width="135" height="60" rx="6" fill="var(--surface-alt)" />
+            <text x="77" y="80" text-anchor="middle" fill="var(--text)" stroke="none" font-weight="600">Stage 0 Rules</text>
+            <text x="77" y="98" text-anchor="middle" fill="var(--text-muted)" stroke="none" font-size="10">No-cmd sessions</text>
+
+            <line x1="145" y1="85" x2="180" y2="85" marker-end="url(#arrow)" />
+
+            <rect x="182" y="55" width="155" height="60" rx="6" fill="var(--surface-alt)" />
+            <text x="259" y="80" text-anchor="middle" fill="var(--text)" stroke="none" font-weight="600">Stage 1 Classifier</text>
+            <text x="259" y="98" text-anchor="middle" fill="var(--text-muted)" stroke="none" font-size="10">Calibrated probs (cmd&gt;0)</text>
+
+            <line x1="337" y1="85" x2="372" y2="85" marker-end="url(#arrow)" />
+
+            <rect x="374" y="55" width="135" height="60" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" />
+            <text x="441" y="80" text-anchor="middle" fill="var(--text)" stroke="none" font-weight="600">Confidence Gate</text>
+            <text x="441" y="98" text-anchor="middle" fill="var(--text-muted)" stroke="none" font-size="10">max p(c|x) vs tau</text>
+
+            <line x1="509" y1="70" x2="555" y2="38" marker-end="url(#arrow)" />
+            <line x1="509" y1="100" x2="555" y2="132" marker-end="url(#arrow)" />
+
+            <rect x="557" y="10" width="160" height="52" rx="6" fill="var(--surface-alt)" />
+            <text x="637" y="33" text-anchor="middle" fill="var(--text)" stroke="none" font-weight="600">Auto-Handled (&ge; &tau;)</text>
+            <text x="637" y="49" text-anchor="middle" fill="var(--text-muted)" stroke="none" font-size="10">Stage 1 MITRE label</text>
+
+            <rect x="557" y="108" width="160" height="58" rx="6" fill="var(--surface-alt)" />
+            <text x="637" y="131" text-anchor="middle" fill="var(--text)" stroke="none" font-weight="600">Residual (&lt; &tau;)</text>
+            <text x="637" y="148" text-anchor="middle" fill="var(--text-muted)" stroke="none" font-size="10">Stage 2 UMAP + HDBSCAN</text>
+
+            <line x1="717" y1="137" x2="752" y2="137" marker-end="url(#arrow)" />
+
+            <rect x="754" y="108" width="155" height="58" rx="6" fill="var(--surface-alt)" />
+            <text x="831" y="131" text-anchor="middle" fill="var(--text)" stroke="none" font-weight="600">Analyst Queue</text>
+            <text x="831" y="148" text-anchor="middle" fill="var(--text-muted)" stroke="none" font-size="10">Clusters + noise / STIX</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. Dataset -->
+    <section id="dataset">
+      <h2>2. Dataset Audit &amp; Regime Structure</h2>
+      <div id="dataset-kpis" class="kpi-grid"></div>
+      <h3>Regime Breakdown</h3>
+      <div id="dataset-regimes" class="table-wrap"></div>
+      <h3>Sessions per Day by Auth Regime</h3>
+      <div id="chart-spd" class="chart-box"></div>
+      <h3>Top-20 Source Concentration (Pseudonymised IDs)</h3>
+      <div id="chart-top20" class="chart-box"></div>
+      <p class="source-note" id="dataset-sources"></p>
+    </section>
+
+    <!-- 3. Labels -->
+    <section id="labels">
+      <h2>3. Weak Labels &amp; Class-Source Concentration</h2>
+      <div class="callout">
+        <strong>Weak-Label Notice:</strong> Session labels are deterministic regex rules
+        (<code>v2.0.0</code>) derived from command text for <code>commands &gt; 0</code> sessions,
+        not human analyst ground truth. Classes with fewer than 3 distinct sources
+        (<code>JUNK_INPUT</code>, 1 source) are flagged as campaign-specific and excluded from
+        closed-set metrics. No-command sessions are handled outside the ML classifier.
+      </div>
+      <h3>Command-Bearing ML Scope (<code>commands &gt; 0</code>)</h3>
+      <div id="labels-conc" class="table-wrap"></div>
+      <h3>No-Command Sessions (Handled Outside ML)</h3>
+      <div id="labels-nocmd" class="table-wrap"></div>
+      <p class="source-note" id="labels-sources"></p>
+    </section>
+
+    <!-- 4. Baselines -->
+    <section id="baselines">
+      <h2>4. Stage 1 Closed-Set Baselines (Zero Circularity)</h2>
+      <div class="controls">
+        <label for="bl-design">Split Design:</label>
+        <select id="bl-design">
+          <option value="rolling_accept_any">Rolling-Origin (accept_any, 4 folds)</option>
+          <option value="asn_accept_any">ASN-Grouped (accept_any, 4 folds)</option>
+          <option value="rolling_root_only">Rolling-Origin (root_only_fallback, 2 folds)</option>
+        </select>
+        <label for="bl-weight">Metric Weighting:</label>
+        <select id="bl-weight">
+          <option value="srcbal">Source-Balanced (1 / source sessions)</option>
+          <option value="raw">Raw (session-weighted)</option>
+        </select>
+        <label for="bl-slice">Training/Slice Variant:</label>
+        <select id="bl-slice">
+          <option value="uncapped">Uncapped Train (Main Test)</option>
+          <option value="capped">Capped Train (Not available)</option>
+          <option value="returning_sources">Returning Sources Slice (Not available)</option>
+        </select>
+      </div>
+      <div id="baselines-table" class="table-wrap"></div>
+      <h3>Model Difference 95% Source-Level Bootstrap CIs (Full Feature Set)</h3>
+      <div id="baselines-diff-table" class="table-wrap"></div>
+      <p class="source-note" id="baselines-sources"></p>
+    </section>
+
+    <!-- 5. Cascade -->
+    <section id="cascade">
+      <h2>5. Calibration &amp; Confidence-Gated Cascade</h2>
+      <div class="controls">
+        <label for="cas-design">Split Design:</label>
+        <select id="cas-design">
+          <option value="rolling_root_only">Rolling-Origin (root_only_fallback — non-degenerate)</option>
+          <option value="rolling_accept_any">Rolling-Origin (accept_any)</option>
+          <option value="asn_accept_any">ASN-Grouped (accept_any)</option>
+        </select>
+        <label for="cas-tau">Threshold &tau;: <strong id="cas-tau-val">0.80</strong></label>
+        <input id="cas-tau" type="range" min="0" max="9" step="1" value="6" aria-label="Confidence threshold tau">
+      </div>
+      <div id="cascade-kpis" class="kpi-grid"></div>
+      <div id="chart-risk-cov" class="chart-box"></div>
+      <h3>Validation-Selected Calibration Summary (Reported on Test)</h3>
+      <div id="cascade-cal-table" class="table-wrap"></div>
+      <h3>Cascade vs. Parallel Workload (Single-Split Reference)</h3>
+      <div id="cascade-wl-table" class="table-wrap"></div>
+      <p class="source-note" id="cascade-sources"></p>
+    </section>
+
+    <!-- 6. Novelty & Clustering -->
+    <section id="novelty">
+      <h2>6. Open-Set Novelty &amp; Residual Clustering</h2>
+      <h3>Source/Campaign-Group &amp; Technique Holdouts (&ge;100 Test Sessions)</h3>
+      <div id="novelty-main-table" class="table-wrap"></div>
+      <h3>Cluster Profile Cards (Aggregate Only — No Raw Commands)</h3>
+      <div id="novelty-cards" class="card-grid"></div>
+      <p class="source-note" id="novelty-sources"></p>
+    </section>
+
+    <!-- 6b. SHAP & STIX -->
+    <section id="explain">
+      <h2>6b. Stage 1 SHAP Explainability &amp; STIX 2.1 Export</h2>
+      <h3>Global Top-10 SHAP Features (Random Forest, Rolling &amp; ASN Folds)</h3>
+      <div id="shap-table" class="table-wrap"></div>
+      <h3>STIX 2.1 Threat-Intel Export</h3>
+      <div id="stix-kpis" class="kpi-grid"></div>
+      <p class="source-note" id="explain-sources"></p>
+    </section>
+
+    <!-- 7. Ablations -->
+    <section id="ablations">
+      <h2>7. Feature Ablations, Geo Sensitivity &amp; Regime Shift</h2>
+      <div class="callout">
+        <strong>Note:</strong> <code>feature_group_ablations.csv</code>, <code>geo_sensitivity.csv</code>,
+        and <code>regime_shift.csv</code> below are from the pre-circularity-fix single-split ablation
+        script; zero-circularity feature-set ablations (<code>full</code> vs. <code>behaviour_only</code>
+        vs. <code>fingerprint_only</code>) are shown in Section&nbsp;4.
+      </div>
+      <div id="ablations-table" class="table-wrap"></div>
+      <h3>ASN &harr; AS-Registration Country Agreement &amp; Geo Sensitivity</h3>
+      <div id="ablations-geo" class="table-wrap"></div>
+      <h3>Cross-Regime Shift (<code>root_only_fallback</code> &rarr; <code>accept_any</code>)</h3>
+      <div id="ablations-rshift" class="table-wrap"></div>
+      <p class="source-note" id="ablations-sources"></p>
+    </section>
+
+    <!-- 8. LLM Router -->
+    <section id="llm-router">
+      <h2>8. Offline Command-Reply Router (Separate Track)</h2>
+      <div id="llm-status" class="callout"></div>
+      <div id="llm-kpis" class="kpi-grid"></div>
+      <div id="llm-theta-table" class="table-wrap"></div>
+      <p class="source-note" id="llm-sources"></p>
+    </section>
+
+    <!-- 9. Limitations -->
+    <section id="limitations">
+      <h2>9. Limitations &amp; Threats to Validity</h2>
+      <ul>
+        <li><strong>Weak Labels:</strong> Deterministic regex rules collapse multi-technique sessions and have not yet been audited against the 100-session manual validation sheet (<code>0/100</code> filled).</li>
+        <li><strong>Single Sensor:</strong> All logs come from one Google Compute Engine sensor on non-standard port 2222.</li>
+        <li><strong>AS-Registration Country:</strong> <code>source_country</code> reflects iptoasn.com AS registration (<code>0/1,043</code> ASNs span countries), not physical geolocation.</li>
+        <li><strong>Regime Changes:</strong> Credential policies and sensor identity changed mid-capture, degrading cross-regime transfer and skipping Folds 1–2 of <code>rolling_root_only</code>.</li>
+        <li><strong>Source Concentration &amp; Pseudonymised IPs:</strong> Top 10 sources generate 69.68% of sessions; one source generated 29,077 sessions. IPs are HMAC-SHA256 pseudonymised.</li>
+        <li><strong>Degenerate Gate &amp; Minority LOTO Failure:</strong> On <code>accept_any</code>, validation-selected &tau; defaults to 0.300 (100% coverage), and minority-class/DISCOVERY holdouts fail to isolate (AUROC 0.078–0.118).</li>
+        <li><strong>Live LLM Not Evaluated:</strong> <code>GROQ_API_KEY</code> was unset, so live Groq latency, token usage, and cost remain unmeasured.</li>
+      </ul>
+    </section>
+
+    <!-- 10. Reproducibility & Credits -->
+    <section id="reproducibility">
+      <h2>10. Reproducibility &amp; Credits</h2>
+      <p><strong>Dataset Credit:</strong> <span id="credit-dataset"></span></p>
+      <p><strong>Base Paper:</strong> <span id="credit-base"></span></p>
+      <pre><code>python -m src.data_audit
+python -m pytest -v
+python -m src.labels
+python -m src.features
+python -m src.splits
+python -u -m src.baselines
+python -u -m src.cascade
+python -u -m src.novelty
+python -m src.llm_router.run_replay</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span id="footer-meta">Loading build metadata...</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

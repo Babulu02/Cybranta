@@ -1,0 +1,14 @@
+# Hierarchical Tactic -> Technique Mapping for PHANTOMGRID SSH Honeypot (v1.0)
+version: "1.0.0"
+description: >
+  Maps command-bearing weak labels (techniques) to coarser MITRE ATT&CK-aligned
+  tactical groups for hierarchical classification in 06_extra_models.ipynb.
+
+technique_to_tactic:
+  EXEC_CHECK: "Execution_Probe"
+  DISCOVERY: "Reconnaissance_Discovery"
+  RECON_PROTOCOL_PROBE: "Reconnaissance_Discovery"
+  T1098_T1136: "Persistence_Account"
+  T1105: "Ingress_Payload"
+  MANUAL_INTERACTIVE: "Interactive_Session"
+  JUNK_INPUT: "Noise_Junk"

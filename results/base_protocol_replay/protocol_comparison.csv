@@ -1,0 +1,5 @@
+aspect,base_paper_protocol,our_protocol
+Split Strategy,Random / non-source-grouped split,"Rolling-origin temporal (4 folds) + ASN-grouped (4 folds), zero source overlap"
+Imbalance Handling,Training undersampling,Balanced class weights (test untouched) + source-balanced evaluation
+Feature Scope,All session/event features,Zero-circularity pre-command features only (commands > 0 ML scope)
+Stage 2 Execution,Parallel on all data,Confidence-gated residual only (non-degenerate on root_only_fallback)

@@ -1,0 +1,8 @@
+base_paper_feature,phantomgrid_analogue,status
+"hour_sin, hour_cos","hour_sin, hour_cos",Exact match
+GeoLocation.country_name_encoded,source_country (train-fit LE),Adapted (AS-registration country)
+data.srcip_int,source_asn (train-fit LE),Adapted (IPs pseudonymised)
+agent.name.encoded,client_version (train-fit LE),Adapted (SSH client banner)
+rule.firedtimes,duration_s + protocol (train-fit LE),Adapted (no Wazuh rule count; command counts excluded to prevent leakage)
+data.dstuser.encoded,None (excluded),No non-leaking analogue (username is label-rule input)
+rule.mitre.id (target),Command-derived weak MITRE/behaviour labels,"Adapted (7 command classes; 85,860 no-command rows outside ML)"

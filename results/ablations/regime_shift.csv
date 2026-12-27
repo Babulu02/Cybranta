@@ -1,0 +1,2 @@
+variant,n_features,macro_f1,mcc,balanced_accuracy,pr_auc_macro,accuracy,tau_p95,coverage,n_residual,auto_accuracy,n_train_root_only,n_val_root_only,n_test_accept_any_shared,n_test_accept_any_unseen_classes
+train_root_only_test_accept_any,58,0.44024082266864994,0.122271624948455,0.7337071943600463,0.7992752442666403,0.22723583833793215,0.5,0.09796225524191764,61132,0.9998493749058593,57960,15482,67771,50

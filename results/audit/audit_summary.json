@@ -1,0 +1,121 @@
+{
+  "row_counts": [
+    {
+      "table": "sessions",
+      "actual_rows": 201112,
+      "readme_rows": 201112,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "events",
+      "actual_rows": 1394981,
+      "readme_rows": 1394981,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "commands",
+      "actual_rows": 125314,
+      "readme_rows": 125314,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "tunnels",
+      "actual_rows": 24594,
+      "readme_rows": 24594,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "injected_ssh_keys",
+      "actual_rows": 6002,
+      "readme_rows": 6002,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "policy_decisions",
+      "actual_rows": 1327406,
+      "readme_rows": 1327406,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "regimes",
+      "actual_rows": 7,
+      "readme_rows": 7,
+      "diff": 0,
+      "matches_readme": true
+    }
+  ],
+  "summary_checks": {
+    "distinct_sources": {
+      "actual": 5827,
+      "readme": 5827,
+      "diff": 0
+    },
+    "distinct_net24": {
+      "actual": 4455,
+      "readme": 4455,
+      "diff": 0
+    },
+    "distinct_asns": {
+      "actual": 1043,
+      "readme": 1043,
+      "diff": 0
+    },
+    "distinct_countries": {
+      "actual": 119,
+      "readme": 119,
+      "diff": 0
+    },
+    "authenticated_sessions": {
+      "actual": 136123,
+      "readme": 136123,
+      "diff": 0
+    },
+    "sessions_with_commands": {
+      "actual": 115252,
+      "readme": 115252,
+      "diff": 0
+    },
+    "sessions_with_tunnels": {
+      "actual": 8280,
+      "readme": 8280,
+      "diff": 0
+    },
+    "cowrie_sessions": {
+      "actual": 93374,
+      "readme": 93374,
+      "diff": 0
+    },
+    "research_sessions": {
+      "actual": 107738,
+      "readme": 107738,
+      "diff": 0
+    }
+  },
+  "asn_and_country_cardinality": {
+    "n_distinct_source_id": 5827,
+    "n_distinct_source_net24_id": 4455,
+    "n_distinct_source_asn": 1043,
+    "n_missing_source_asn": 75,
+    "n_distinct_source_country": 119,
+    "n_missing_source_country": 75,
+    "top_10_asn_counts": {
+      "45102.0": 43334,
+      "48090.0": 20351,
+      "3329.0": 19346,
+      "265268.0": 19301,
+      "17995.0": 15030,
+      "133385.0": 9631,
+      "141995.0": 7796,
+      "150696.0": 6533,
+      "14061.0": 6191,
+      "138296.0": 4882
+    }
+  },
+  "mismatches_with_readme": []
+}

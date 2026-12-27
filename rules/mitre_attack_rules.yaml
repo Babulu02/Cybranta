@@ -1,0 +1,169 @@
+# Versioned MITRE ATT&CK Weak-Labelling Rule Table (v2.0.0)
+# Restricted to command-bearing sessions (commands > 0).
+# No-command sessions are handled outside the ML classifier.
+version: "2.0.0"
+description: >
+  Deterministic regex rules mapping Cowrie command lines (commands > 0) to
+  high-level tactical classes with sub_label preservation for DISCOVERY.
+  UNMATCHED_CMD is removed; JUNK_INPUT handles binary/garbled/unrecognized residuals.
+
+priority_order:
+  - T1496
+  - T1098_T1136
+  - T1105
+  - T1053
+  - T1070
+  - RECON_PROTOCOL_PROBE
+  - DISCOVERY
+  - EXEC_CHECK
+  - MANUAL_INTERACTIVE
+  - JUNK_INPUT
+
+command_rules:
+  - id: R_T1496_MINING
+    label: T1496
+    sub_label: T1496
+    patterns:
+      - "\\bxmrig\\b"
+      - "\\bminerd\\b"
+      - "\\bcpuminer\\b"
+      - "stratum\\+tcp"
+      - "\\bcryptonight\\b"
+      - "\\bmonero\\b"
+      - "\\bhashrate\\b"
+
+  - id: R_T1098_T1136_ACCOUNT
+    label: T1098_T1136
+    sub_label: T1098_T1136
+    patterns:
+      - "\\buseradd\\b"
+      - "\\badduser\\b"
+      - "\\busermod\\b"
+      - "\\bchpasswd\\b"
+      - "\\bpasswd\\b"
+      - "authorized_keys"
+      - "ssh-rsa\\b"
+      - "ssh-ed25519\\b"
+      - "ecdsa-sha2-"
+      - "\\.ssh\\b"
+      - "^(Enter|Retype) new UNIX .*:\\s*$"
+
+  - id: R_PROTO_PROBE
+    label: RECON_PROTOCOL_PROBE
+    sub_label: RECON_PROTOCOL_PROBE
+    patterns:
+      - "^(User-Agent|Accept(-Language|-Encoding)?|Host|Connection|Content-(Length|Type)|Max-Forwards|CSeq|Via|From|To|Call-ID|Contact|Allow|Referer|Cookie):"
+      - "^(GET|POST|HEAD|OPTIONS|REGISTER|INVITE) \\S+ (HTTP|SIP)/"
+
+  - id: R_T1105_TRANSFER
+    label: T1105
+    sub_label: T1105
+    patterns:
+      - "\\bwget\\b"
+      - "\\bcurl\\b"
+      - "\\btftp\\b"
+      - "\\bscp\\b"
+      - "\\bsftp\\b"
+      - "\\bftpget\\b"
+      - "^head -c \\d+ > /tmp/\\S+"
+
+  - id: R_T1053_CRON
+    label: T1053
+    sub_label: T1053
+    patterns:
+      - "\\bcrontab\\b"
+      - "/etc/cron"
+      - "systemctl\\s+enable"
+
+  - id: R_T1070_EVASION
+    label: T1070
+    sub_label: T1070
+    patterns:
+      - "rm\\s+-rf"
+      - "history\\s+-c"
+      - "unset\\s+histfile"
+      - "chattr\\s+-ia"
+      - "pkill\\s+-9"
+      - "/etc/hosts\\.deny"
+
+  - id: R_DISCOVERY_SYS
+    label: DISCOVERY
+    sub_label: T1082
+    patterns:
+      - "\\buname\\b"
+      - "/proc/cpuinfo"
+      - "/proc/meminfo"
+      - "\\blscpu\\b"
+      - "\\bdf\\s+-h"
+      - "\\bfree\\s+-m"
+      - "\\bw\\b"
+      - "\\btop\\b"
+      - "^echo 1 > /dev/null && cat /bin/echo"
+      - "^echo 1 && cat /bin/echo"
+      - "^cat /etc/(issue|os-release|lsb-release)"
+
+  - id: R_DISCOVERY_PROC
+    label: DISCOVERY
+    sub_label: T1057
+    patterns:
+      - "^ps(\\s|$)"
+
+  - id: R_DISCOVERY_NET
+    label: DISCOVERY
+    sub_label: T1016
+    patterns:
+      - "^(ip (a|addr|add|address)|ifconfig)(\\s|$)"
+
+  - id: R_DISCOVERY_FILE_ACCT
+    label: DISCOVERY
+    sub_label: T1083_T1087
+    patterns:
+      - "\\bwhoami\\b"
+      - "^id$"
+      - "\\bls\\b"
+      - "/etc/passwd"
+      - "/etc/shadow"
+
+  - id: R_EXEC_CHECK
+    label: EXEC_CHECK
+    sub_label: EXEC_CHECK
+    patterns:
+      - '^echo\s+-e\s+"\\x6f\\x6b"'
+      - "^echo\\s+ok\\s*$"
+      - "^echo\\s+xsec\\s*$"
+      - "^echo\\s+test\\s*$"
+      - "^echo\\s+'SSHOLE_"
+      - "^__sshole_rc=\\$\\?"
+      - "chmod\\s+\\+x"
+      - "^apt-get\\b"
+      - "^sudo\\s+apt-get\\b"
+
+  - id: R_MANUAL_INTERACTIVE
+    label: MANUAL_INTERACTIVE
+    sub_label: MANUAL_INTERACTIVE
+    patterns:
+      - "^\\s*$"
+      - "^(exit|logout|clear|nano|vi)(\\s.*)?$"
+      - "^cd(\\s.*)?$"
+      - "^touch\\s+\\S+$"
+      - "^systemctl(\\s.*)?$"
+      - "^docker(\\s.*)?$"
+      - "^ssh\\s+"
+      - "^cat\\s+(~/.aws/credentials|/log)$"
+      - "^(admin11|how are you\\s*)$"
+
+  - id: R_JUNK_INPUT
+    label: JUNK_INPUT
+    sub_label: JUNK_INPUT
+    patterns:
+      - "^(admin|root|user|test)$"
+      - "^[^\\w\\s]{1,10}$"
+      - "^.{1,6}$"
+      - "#UPX!$"
+      - "^echo\\s+<REDACTED-PASSWORD>"
+      - "^echo\\s+\\w+\\s+&&\\s+cd\\s+/tmp;"
+      - ".*"  # final binary/garbled command fallback (eliminates UNMATCHED_CMD)
+
+no_command_rules:
+  description: "Applied ONLY to sessions with commands == 0, outside the ML classifier."
+  credential_stuffing_min_usernames: 2

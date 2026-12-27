@@ -1,0 +1,7 @@
+model_a,model_b,mean_diff_f1,wilcoxon_stat,p_raw,p_holm
+random_forest,lightgbm,0.028213792286740723,0.0,0.0625,0.375
+random_forest,xgboost,0.00020063345129517351,5.0,1.0,1.0
+random_forest,catboost,0.18441300590549362,0.0,0.0625,0.375
+lightgbm,xgboost,-0.02801315883544555,0.0,0.0625,0.375
+lightgbm,catboost,0.15619921361875289,0.0,0.0625,0.375
+xgboost,catboost,0.18421237245419844,0.0,0.0625,0.375

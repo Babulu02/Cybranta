@@ -1,0 +1,5 @@
+test,commands,output,passed
+touch_then_ls,touch foo.txt ; ls,.bashrc  .profile  foo.txt,True
+cd_then_pwd,cd /tmp ; pwd,/tmp,True
+mkdir_cd_pwd,mkdir sub ; cd sub ; pwd,/tmp/sub,True
+echo_redir_then_cat,echo hello > msg.txt ; cat msg.txt,hello,True

@@ -1,0 +1,6 @@
+auth_regime,shell_available,sessions,authenticated,with_commands,distinct_sources,share_with_commands_gt_0
+accept_any,False,6010,5051,0,589,0.0
+accept_any,True,67821,64338,60456,2294,0.8914053169372318
+random_after_failures,True,32758,752,138,2114,0.004212711398742292
+root_only_fallback,True,91693,65651,54654,1842,0.5960542244228022
+transition,True,2830,331,4,82,0.0014134275618374558

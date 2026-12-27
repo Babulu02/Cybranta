@@ -1,0 +1,9 @@
+{
+  "primary_cells_raw": {
+    "rolling_accept_any:macro_f1": "NO SIGNIFICANT DIFFERENCE",
+    "rolling_accept_any:balanced_accuracy": "OUTPERFORMS",
+    "asn_accept_any:macro_f1": "NO SIGNIFICANT DIFFERENCE",
+    "asn_accept_any:balanced_accuracy": "OUTPERFORMS"
+  },
+  "overall_tier1_verdict": "MIXED"
+}

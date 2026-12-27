@@ -1,0 +1,13 @@
+source,item,status,evidence_file,caveat
+Base Paper Sec 6.5,IP-to-location accuracy / AS reputation,Covered,results/ablations/geo_sensitivity.csv,Explicitly quantified AS-registration country vs ASN ablation.
+Base Paper Sec 6.5,Dynamic feature cardinality (embeddings),Partly,src/features.py,Used frequency + rare grouping + UMAP 5D; did not train Word2Vec/Transformer log embeddings.
+Base Paper Sec 6.5,Class imbalance & random undersampling optimism,Covered,results/base_protocol_replay/ablation_ladder.csv,Test set never resampled; quantified undersampling inflation (0.972 -> 0.737).
+Base Paper Sec 7.2,Transition to real-time streaming,Not covered,NA (offline batch pipeline),All evaluation is offline batch replay.
+Base Paper Sec 7.2,Automated model selection,Partly,results/cascade/calibration_summary.csv,Calibrator and tau selected on val; classifier family compared across folds.
+Base Paper Sec 7.2,Cascaded pipeline integration (confidence gate -> HDBSCAN),Covered,results/cascade/cascade_tau_sweep.csv,Non-degenerate on root_only_fallback; degenerate at tau=0.30 on accept_any.
+Base Paper Sec 7.2,Explainable AI (SHAP + LLM),Covered,results/explain/shap_global_importance.csv,TreeExplainer SHAP across folds; LLM reply router hit Groq rate limits on 2nd run.
+Base Paper Sec 7.2,Advanced Transformer log embeddings,Not covered,NA,Tabular + UMAP embeddings used instead.
+Base Paper Sec 7.2,STIX 2.1 bundle export,Covered,results/stix/summary_bundle.json,20 cluster bundles + summary bundle validated with stix2-validator.
+Our Review,Source/temporal leakage in random splits,Covered,results/splits/splits_summary.json,Enforced zero source overlap + rolling-origin & ASN-grouped folds.
+Our Review,Label-feature circularity,Covered,tests/test_features.py,Empty intersection between model inputs and label-rule inputs.
+Our Review,"Missing MCC, PR-AUC, and source-level CIs",Covered,results/base_paper_comparison/our_full_metric_grid.csv,Reported all 6 metrics + 200/1000-resample source bootstrap CIs.

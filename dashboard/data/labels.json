@@ -1,0 +1,224 @@
+{
+  "sources": [
+    "results/labels/class_source_concentration.csv",
+    "results/labels/no_command_summary.csv",
+    "results/labels/label_audit_summary.json"
+  ],
+  "summary": {
+    "rules_version": "2.0.0",
+    "total_sessions": 201112,
+    "command_sessions_ml_scope": 115252,
+    "no_command_sessions_outside_ml": 85860,
+    "campaign_specific_classes_lt3_sources": [
+      "JUNK_INPUT"
+    ],
+    "closed_set_eligible_classes": [
+      "DISCOVERY",
+      "EXEC_CHECK",
+      "MANUAL_INTERACTIVE",
+      "RECON_PROTOCOL_PROBE",
+      "T1098_T1136",
+      "T1105"
+    ],
+    "unmatched_cmd_class_present": false
+  },
+  "class_source_concentration": [
+    {
+      "label": "EXEC_CHECK",
+      "sessions": 95583,
+      "distinct_sources": 14,
+      "top1_source_sessions": 29075,
+      "top1_share": 0.30418589079648056,
+      "share_of_cmd_sessions": 0.8293391871724569,
+      "campaign_specific": false
+    },
+    {
+      "label": "DISCOVERY",
+      "sessions": 13527,
+      "distinct_sources": 161,
+      "top1_source_sessions": 12136,
+      "top1_share": 0.8971686257115399,
+      "share_of_cmd_sessions": 0.11736889598445147,
+      "campaign_specific": false
+    },
+    {
+      "label": "T1098_T1136",
+      "sessions": 6008,
+      "distinct_sources": 1746,
+      "top1_source_sessions": 38,
+      "top1_share": 0.0063249001331557924,
+      "share_of_cmd_sessions": 0.05212924721479888,
+      "campaign_specific": false
+    },
+    {
+      "label": "T1105",
+      "sessions": 113,
+      "distinct_sources": 16,
+      "top1_source_sessions": 85,
+      "top1_share": 0.7522123893805309,
+      "share_of_cmd_sessions": 0.0009804602089334676,
+      "campaign_specific": false
+    },
+    {
+      "label": "RECON_PROTOCOL_PROBE",
+      "sessions": 16,
+      "distinct_sources": 15,
+      "top1_source_sessions": 2,
+      "top1_share": 0.125,
+      "share_of_cmd_sessions": 0.00013882622427376532,
+      "campaign_specific": false
+    },
+    {
+      "label": "MANUAL_INTERACTIVE",
+      "sessions": 4,
+      "distinct_sources": 4,
+      "top1_source_sessions": 1,
+      "top1_share": 0.25,
+      "share_of_cmd_sessions": 3.470655606844133e-05,
+      "campaign_specific": false
+    },
+    {
+      "label": "JUNK_INPUT",
+      "sessions": 1,
+      "distinct_sources": 1,
+      "top1_source_sessions": 1,
+      "top1_share": 1.0,
+      "share_of_cmd_sessions": 8.676639017110332e-06,
+      "campaign_specific": true
+    }
+  ],
+  "no_command_summary": [
+    {
+      "label": "AUTH_NO_CMD",
+      "auth_regime": "accept_any",
+      "shell_available": false,
+      "sessions": 4891
+    },
+    {
+      "label": "AUTH_NO_CMD",
+      "auth_regime": "accept_any",
+      "shell_available": true,
+      "sessions": 3653
+    },
+    {
+      "label": "AUTH_NO_CMD",
+      "auth_regime": "random_after_failures",
+      "shell_available": true,
+      "sessions": 54
+    },
+    {
+      "label": "AUTH_NO_CMD",
+      "auth_regime": "root_only_fallback",
+      "shell_available": true,
+      "sessions": 3990
+    },
+    {
+      "label": "AUTH_NO_CMD",
+      "auth_regime": "transition",
+      "shell_available": true,
+      "sessions": 3
+    },
+    {
+      "label": "BRUTE_FORCE",
+      "auth_regime": "accept_any",
+      "shell_available": false,
+      "sessions": 4
+    },
+    {
+      "label": "BRUTE_FORCE",
+      "auth_regime": "random_after_failures",
+      "shell_available": true,
+      "sessions": 6815
+    },
+    {
+      "label": "BRUTE_FORCE",
+      "auth_regime": "root_only_fallback",
+      "shell_available": true,
+      "sessions": 2173
+    },
+    {
+      "label": "BRUTE_FORCE",
+      "auth_regime": "transition",
+      "shell_available": true,
+      "sessions": 1104
+    },
+    {
+      "label": "CREDENTIAL_STUFFING",
+      "auth_regime": "random_after_failures",
+      "shell_available": true,
+      "sessions": 19248
+    },
+    {
+      "label": "CREDENTIAL_STUFFING",
+      "auth_regime": "root_only_fallback",
+      "shell_available": true,
+      "sessions": 20431
+    },
+    {
+      "label": "CREDENTIAL_STUFFING",
+      "auth_regime": "transition",
+      "shell_available": true,
+      "sessions": 1277
+    },
+    {
+      "label": "SCAN_ONLY",
+      "auth_regime": "accept_any",
+      "shell_available": false,
+      "sessions": 955
+    },
+    {
+      "label": "SCAN_ONLY",
+      "auth_regime": "accept_any",
+      "shell_available": true,
+      "sessions": 3483
+    },
+    {
+      "label": "SCAN_ONLY",
+      "auth_regime": "random_after_failures",
+      "shell_available": true,
+      "sessions": 5943
+    },
+    {
+      "label": "SCAN_ONLY",
+      "auth_regime": "root_only_fallback",
+      "shell_available": true,
+      "sessions": 3438
+    },
+    {
+      "label": "SCAN_ONLY",
+      "auth_regime": "transition",
+      "shell_available": true,
+      "sessions": 118
+    },
+    {
+      "label": "T1572_T1090_TUNNEL_ONLY",
+      "auth_regime": "accept_any",
+      "shell_available": false,
+      "sessions": 160
+    },
+    {
+      "label": "T1572_T1090_TUNNEL_ONLY",
+      "auth_regime": "accept_any",
+      "shell_available": true,
+      "sessions": 229
+    },
+    {
+      "label": "T1572_T1090_TUNNEL_ONLY",
+      "auth_regime": "random_after_failures",
+      "shell_available": true,
+      "sessions": 560
+    },
+    {
+      "label": "T1572_T1090_TUNNEL_ONLY",
+      "auth_regime": "root_only_fallback",
+      "shell_available": true,
+      "sessions": 7007
+    },
+    {
+      "label": "T1572_T1090_TUNNEL_ONLY",
+      "auth_regime": "transition",
+      "shell_available": true,
+      "sessions": 324
+    }
+  ]
+}

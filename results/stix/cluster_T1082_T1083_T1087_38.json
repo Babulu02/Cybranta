@@ -1,0 +1,118 @@
+{
+    "type": "bundle",
+    "id": "bundle--efd233bb-8a08-4549-bb2d-ef919d549306",
+    "objects": [
+        {
+            "type": "marking-definition",
+            "spec_version": "2.1",
+            "id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9",
+            "created": "2017-01-20T00:00:00.000Z",
+            "definition_type": "tlp",
+            "name": "TLP:WHITE",
+            "definition": {
+                "tlp": "white"
+            }
+        },
+        {
+            "type": "identity",
+            "spec_version": "2.1",
+            "id": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Cascaded Triage Project",
+            "description": "Research project analyzing PHANTOMGRID SSH Honeypot Dataset 2026 v1.1 (CC BY 4.0). Source IPs are keyed pseudonyms and omitted from STIX exports.",
+            "identity_class": "organization",
+            "confidence": 100,
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "MITRE ATT&CK T1082: System Information Discovery",
+            "confidence": 0,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1082/",
+                    "external_id": "T1082"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e394c5a0-4ed8-43ab-8735-5b3d47c98d87",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 38 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 139,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 139
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 37,
+                "9": 39,
+                "10": 24
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--e0e3e7a8-08c8-49f2-bcc2-636a5b036aee",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--e394c5a0-4ed8-43ab-8735-5b3d47c98d87",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--d84008d1-19fc-4fae-98bb-273e71974f38",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 38 (T1082_T1083_T1087, n=139)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--e394c5a0-4ed8-43ab-8735-5b3d47c98d87",
+                "relationship--e0e3e7a8-08c8-49f2-bcc2-636a5b036aee"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 139,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        }
+    ]
+}

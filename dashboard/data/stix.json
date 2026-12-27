@@ -1,0 +1,21 @@
+{
+  "sources": [
+    "results/stix/summary_bundle.json",
+    "results/stix/README.md"
+  ],
+  "n_cluster_bundles": 20,
+  "has_summary_bundle": true,
+  "tlp_marking": "TLP:WHITE (TLP:CLEAR, CC BY 4.0)",
+  "sample_bundle_names": [
+    "cluster_T1059_5.json",
+    "cluster_T1059_7.json",
+    "cluster_T1082_T1083_T1087_102.json",
+    "cluster_T1082_T1083_T1087_103.json",
+    "cluster_T1082_T1083_T1087_105.json",
+    "cluster_T1082_T1083_T1087_111.json",
+    "cluster_T1082_T1083_T1087_168.json",
+    "cluster_T1082_T1083_T1087_197.json",
+    "cluster_T1082_T1083_T1087_247.json",
+    "cluster_T1082_T1083_T1087_37.json"
+  ]
+}

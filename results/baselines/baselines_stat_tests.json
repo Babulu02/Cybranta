@@ -1,0 +1,54 @@
+{
+  "friedman_macro_f1_chi2": 14.739130434782611,
+  "friedman_macro_f1_p": 0.0020537113151536954,
+  "pairwise_wilcoxon_holm": [
+    {
+      "model_a": "random_forest",
+      "model_b": "lightgbm",
+      "mean_diff_f1": 0.028213792286740723,
+      "wilcoxon_stat": 0.0,
+      "p_raw": 0.0625,
+      "p_holm": 0.375
+    },
+    {
+      "model_a": "random_forest",
+      "model_b": "xgboost",
+      "mean_diff_f1": 0.00020063345129517351,
+      "wilcoxon_stat": 5.0,
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "model_a": "random_forest",
+      "model_b": "catboost",
+      "mean_diff_f1": 0.18441300590549362,
+      "wilcoxon_stat": 0.0,
+      "p_raw": 0.0625,
+      "p_holm": 0.375
+    },
+    {
+      "model_a": "lightgbm",
+      "model_b": "xgboost",
+      "mean_diff_f1": -0.02801315883544555,
+      "wilcoxon_stat": 0.0,
+      "p_raw": 0.0625,
+      "p_holm": 0.375
+    },
+    {
+      "model_a": "lightgbm",
+      "model_b": "catboost",
+      "mean_diff_f1": 0.15619921361875289,
+      "wilcoxon_stat": 0.0,
+      "p_raw": 0.0625,
+      "p_holm": 0.375
+    },
+    {
+      "model_a": "xgboost",
+      "model_b": "catboost",
+      "mean_diff_f1": 0.18421237245419844,
+      "wilcoxon_stat": 0.0,
+      "p_raw": 0.0625,
+      "p_holm": 0.375
+    }
+  ]
+}

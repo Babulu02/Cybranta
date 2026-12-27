@@ -1,0 +1,1145 @@
+{
+  "sources": [
+    "results/explain/shap_global_importance.csv",
+    "results/explain/shap_top10_per_class.csv"
+  ],
+  "global_importance": [
+    {
+      "feature": "client_version_freq",
+      "mean_abs_shap": 0.10498177899086088,
+      "std": 0.03440454668471752
+    },
+    {
+      "feature": "hassh_freq",
+      "mean_abs_shap": 0.0957504186509561,
+      "std": 0.028265264017926263
+    },
+    {
+      "feature": "source_asn_freq",
+      "mean_abs_shap": 0.042444328262345586,
+      "std": 0.01388259182756826
+    },
+    {
+      "feature": "protocol_telnet",
+      "mean_abs_shap": 0.01967602201519217,
+      "std": 0.012643970130590028
+    },
+    {
+      "feature": "mean_inter_event_gap_s",
+      "mean_abs_shap": 0.016603591392608162,
+      "std": 0.00682029134014737
+    },
+    {
+      "feature": "min_inter_event_gap_s",
+      "mean_abs_shap": 0.015970848296032916,
+      "std": 0.011265199472038573
+    },
+    {
+      "feature": "duration_s",
+      "mean_abs_shap": 0.014111314734374047,
+      "std": 0.0029970114505912405
+    },
+    {
+      "feature": "protocol_ssh",
+      "mean_abs_shap": 0.01299981323665397,
+      "std": 0.010045430091498346
+    },
+    {
+      "feature": "has_kex",
+      "mean_abs_shap": 0.012809005224844213,
+      "std": 0.011015207783273069
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.010234696635764675,
+      "std": 0.007287981335437655
+    },
+    {
+      "feature": "source_country_US",
+      "mean_abs_shap": 0.006954377660064301,
+      "std": 0.0043278721063413385
+    },
+    {
+      "feature": "source_country_CN",
+      "mean_abs_shap": 0.0067889972065279455,
+      "std": 0.012433092174778268
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.006408149319964807,
+      "std": 0.005275850220306312
+    },
+    {
+      "feature": "source_country_GB",
+      "mean_abs_shap": 0.004440171312405389,
+      "std": 0.003447346723207354
+    },
+    {
+      "feature": "day_of_week",
+      "mean_abs_shap": 0.0031481043615677546,
+      "std": 0.0017330605762096505
+    },
+    {
+      "feature": "source_country_ID",
+      "mean_abs_shap": 0.001702498996987021,
+      "std": 0.0028203286322321546
+    },
+    {
+      "feature": "source_country_SG",
+      "mean_abs_shap": 0.0008856592700296075,
+      "std": 0.0014818906881096995
+    },
+    {
+      "feature": "source_country_DE",
+      "mean_abs_shap": 0.0007381399851120747,
+      "std": 0.0008762122423794266
+    },
+    {
+      "feature": "source_country_PA",
+      "mean_abs_shap": 0.0006824998131870751,
+      "std": 0.00039083460334167
+    },
+    {
+      "feature": "source_country_other",
+      "mean_abs_shap": 6.226661965676429e-05,
+      "std": 0.00013570227747315266
+    },
+    {
+      "feature": "source_country_NG",
+      "mean_abs_shap": 1.3696228846190588e-05,
+      "std": 1.3611590680631845e-05
+    },
+    {
+      "feature": "source_country_HK",
+      "mean_abs_shap": 1.1944437637358228e-05,
+      "std": 3.160201153896903e-05
+    },
+    {
+      "feature": "source_country_CO",
+      "mean_abs_shap": 5.70733455742743e-07,
+      "std": 1.2761988040738965e-06
+    },
+    {
+      "feature": "source_country_KR",
+      "mean_abs_shap": 2.2831009461447792e-07,
+      "std": 6.040517321550226e-07
+    },
+    {
+      "feature": "source_country_BR",
+      "mean_abs_shap": 4.364873276859756e-19,
+      "std": 3.3562985935162134e-19
+    },
+    {
+      "feature": "source_country_VN",
+      "mean_abs_shap": 2.560322471476831e-19,
+      "std": 3.0083171344688097e-19
+    },
+    {
+      "feature": "source_country_IN",
+      "mean_abs_shap": 2.470284542948039e-19,
+      "std": 3.362532940212477e-19
+    },
+    {
+      "feature": "source_country_MY",
+      "mean_abs_shap": 2.443204694526833e-19,
+      "std": 2.2593333981596664e-19
+    },
+    {
+      "feature": "source_country_AR",
+      "mean_abs_shap": 1.7776766079079809e-19,
+      "std": 2.44069137366036e-19
+    },
+    {
+      "feature": "source_country_BO",
+      "mean_abs_shap": 1.699676475379562e-19,
+      "std": 2.3606647937295203e-19
+    },
+    {
+      "feature": "source_country_TW",
+      "mean_abs_shap": 1.4451462746348765e-19,
+      "std": 1.931372408919752e-19
+    },
+    {
+      "feature": "source_country_KE",
+      "mean_abs_shap": 1.401690925434419e-19,
+      "std": 1.9822903170046501e-19
+    },
+    {
+      "feature": "source_country_RU",
+      "mean_abs_shap": 1.3963817620941713e-19,
+      "std": 1.3468917123738724e-19
+    },
+    {
+      "feature": "source_country_PH",
+      "mean_abs_shap": 1.3591632578443923e-19,
+      "std": 1.1916710063180314e-19
+    },
+    {
+      "feature": "source_country_EG",
+      "mean_abs_shap": 1.3134109905913066e-19,
+      "std": 2.6268219811826133e-19
+    },
+    {
+      "feature": "source_country_MX",
+      "mean_abs_shap": 1.031588734860771e-19,
+      "std": 1.2419572878922831e-19
+    },
+    {
+      "feature": "source_country_FR",
+      "mean_abs_shap": 8.601271879547499e-20,
+      "std": 1.3163247762397743e-19
+    },
+    {
+      "feature": "source_country_IT",
+      "mean_abs_shap": 8.069248830875006e-20,
+      "std": 9.755499791924486e-20
+    },
+    {
+      "feature": "source_country_ES",
+      "mean_abs_shap": 4.698699433164248e-20,
+      "std": 9.397398866328496e-20
+    },
+    {
+      "feature": "source_country_TR",
+      "mean_abs_shap": 4.238122966916435e-20,
+      "std": 4.238122966916435e-20
+    },
+    {
+      "feature": "source_country_KZ",
+      "mean_abs_shap": 2.5863891450979256e-20,
+      "std": 4.479757407454241e-20
+    },
+    {
+      "feature": "source_country_TH",
+      "mean_abs_shap": 9.539162905994269e-21,
+      "std": 1.3514561028413535e-20
+    },
+    {
+      "feature": "data_source_cowrie",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_MD",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_KN",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_JP",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "has_session_params",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_RO",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_AZ",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_ZA",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_MO",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_EC",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_GH",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_TZ",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_SE",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_ET",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_LK",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_PK",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "source_country_TN",
+      "mean_abs_shap": 0.0,
+      "std": 0.0
+    }
+  ],
+  "top10_per_class": [
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "client_version_freq",
+      "mean": 0.11021358858571309,
+      "std": 0.0518248355989334
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "hassh_freq",
+      "mean": 0.05926533913821971,
+      "std": 0.0118891470740178
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "source_asn_freq",
+      "mean": 0.05815246225368604,
+      "std": 0.01025464526685912
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.0347462838873539,
+      "std": 0.0201043913344811
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "duration_s",
+      "mean": 0.024465287324425905,
+      "std": 0.012173105055068512
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "hour_sin",
+      "mean": 0.014424642086347228,
+      "std": 0.013259410816273985
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "protocol_telnet",
+      "mean": 0.014234032543509082,
+      "std": 0.004403741565073976
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "source_country_US",
+      "mean": 0.012112177085672766,
+      "std": 0.010526146081903378
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.011860908082346858,
+      "std": 0.009795987081954281
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "has_kex",
+      "mean": 0.011404038134407924,
+      "std": 0.0049791802371834185
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "hassh_freq",
+      "mean": 0.11006327974184393,
+      "std": 0.024380344477488235
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "source_asn_freq",
+      "mean": 0.0780079761693373,
+      "std": 0.03992766550811943
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "client_version_freq",
+      "mean": 0.044153747908839615,
+      "std": 0.025605947181900162
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "protocol_telnet",
+      "mean": 0.010157897331582434,
+      "std": 0.006324756462530307
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "protocol_ssh",
+      "mean": 0.007147496074717676,
+      "std": 0.0055854450671524525
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "has_kex",
+      "mean": 0.0066799762292113945,
+      "std": 0.0057384876532858954
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "source_country_GB",
+      "mean": 0.006149268351689066,
+      "std": 0.004019329373702647
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.006141901010336111,
+      "std": 0.0025544655940048172
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "duration_s",
+      "mean": 0.005856517467602098,
+      "std": 0.003525791914871666
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "source_country_US",
+      "mean": 0.005437827994618236,
+      "std": 0.0036207145197499394
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "protocol_telnet",
+      "mean": 0.03256525007350745,
+      "std": 0.015499891590319637
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "has_kex",
+      "mean": 0.024792690511625026,
+      "std": 0.013510237226832278
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "hour_sin",
+      "mean": 0.02400566877340856,
+      "std": 0.020312156821697295
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "protocol_ssh",
+      "mean": 0.02362111490765402,
+      "std": 0.012261437673861085
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "hassh_freq",
+      "mean": 0.016971621135942923,
+      "std": 0.016199000589060965
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "client_version_freq",
+      "mean": 0.014474500828439277,
+      "std": 0.008883235902419946
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.012922507554751248,
+      "std": 0.011249372609393056
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "source_asn_freq",
+      "mean": 0.012590523617398505,
+      "std": 0.010167513635788303
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.010229941182094821,
+      "std": 0.004312699821817516
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "duration_s",
+      "mean": 0.007765546973036334,
+      "std": 0.0019770690987550702
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "protocol_telnet",
+      "mean": 0.050568333202216896,
+      "std": 0.01867402244108982
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "has_kex",
+      "mean": 0.0384087123050184,
+      "std": 0.016878323343150214
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "protocol_ssh",
+      "mean": 0.03835626702751832,
+      "std": 0.014882084097664165
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "hassh_freq",
+      "mean": 0.02282849367737511,
+      "std": 0.01752004028303745
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "client_version_freq",
+      "mean": 0.020214939187498462,
+      "std": 0.012980490391086398
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.010390159887035408,
+      "std": 0.012825954097063094
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "duration_s",
+      "mean": 0.007220811906989139,
+      "std": 0.003920404246445906
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.006702563535838478,
+      "std": 0.0046801143443106095
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "source_asn_freq",
+      "mean": 0.005611077107417558,
+      "std": 0.005116984301438885
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "hour_cos",
+      "mean": 0.002295814382352813,
+      "std": 0.0019251922744659199
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "client_version_freq",
+      "mean": 0.234781301150864,
+      "std": 0.04270647421018283
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "hassh_freq",
+      "mean": 0.16135496923267242,
+      "std": 0.026256662822691443
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "protocol_telnet",
+      "mean": 0.04234905358468254,
+      "std": 0.01790743494580799
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "source_asn_freq",
+      "mean": 0.03869796093412092,
+      "std": 0.012132586134025862
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "has_kex",
+      "mean": 0.03229992559891343,
+      "std": 0.01599382243731731
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "protocol_ssh",
+      "mean": 0.03191306043599228,
+      "std": 0.012793695382523833
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "duration_s",
+      "mean": 0.014472929100157732,
+      "std": 0.01298607445226853
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.010434822273403734,
+      "std": 0.00830093554239968
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.009679210568140547,
+      "std": 0.0075539979020970765
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "source_country_GB",
+      "mean": 0.004984236439403751,
+      "std": 0.001557666462280144
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "hassh_freq",
+      "mean": 0.09424202510070512,
+      "std": 0.06152684472337735
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "source_asn_freq",
+      "mean": 0.08042492390316311,
+      "std": 0.018703536639241937
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "client_version_freq",
+      "mean": 0.07957415819670867,
+      "std": 0.020267482779952946
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.02891933239325484,
+      "std": 0.01992738770763269
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "source_country_US",
+      "mean": 0.02062728216741384,
+      "std": 0.01949857060161131
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "protocol_telnet",
+      "mean": 0.016392599815949774,
+      "std": 0.009016429077974727
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.016376874638292814,
+      "std": 0.011569013181010288
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "duration_s",
+      "mean": 0.01460267917315756,
+      "std": 0.008091379086400534
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "has_kex",
+      "mean": 0.012817462854111122,
+      "std": 0.0071823660570468255
+    },
+    {
+      "design": "asn_accept_any",
+      "class_name": "T1105",
+      "feature": "protocol_ssh",
+      "mean": 0.012370338190894972,
+      "std": 0.006703572801829959
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "client_version_freq",
+      "mean": 0.17609524228532114,
+      "std": 0.08433507194578875
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "hassh_freq",
+      "mean": 0.10389767480241087,
+      "std": 0.04451873539766898
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "source_asn_freq",
+      "mean": 0.029105274461418685,
+      "std": 0.01480934683790524
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.026636106880866362,
+      "std": 0.018884389907853655
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.02192442731913876,
+      "std": 0.012057807862112567
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "duration_s",
+      "mean": 0.019255142528852263,
+      "std": 0.0114476863430355
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "hour_sin",
+      "mean": 0.015425380555413766,
+      "std": 0.014193621838821417
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "source_country_CN",
+      "mean": 0.013496144983823661,
+      "std": 0.023926028794643124
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "hour_cos",
+      "mean": 0.011740772483498769,
+      "std": 0.012936149661007581
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "DISCOVERY",
+      "feature": "source_country_US",
+      "mean": 0.011600123571248261,
+      "std": 0.0131479071856492
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "hassh_freq",
+      "mean": 0.21418944898756082,
+      "std": 0.03286981823174853
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "source_asn_freq",
+      "mean": 0.07754174237598611,
+      "std": 0.04236159379081743
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "client_version_freq",
+      "mean": 0.036068425965812154,
+      "std": 0.00443022461857781
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.012717451675181457,
+      "std": 0.007482583889688834
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "duration_s",
+      "mean": 0.010766513901320777,
+      "std": 0.009392838313872288
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "source_country_GB",
+      "mean": 0.008457789807168199,
+      "std": 0.014649321665753499
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "source_country_ID",
+      "mean": 0.005750187890502862,
+      "std": 0.010949069499509379
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "protocol_telnet",
+      "mean": 0.005195945797428142,
+      "std": 0.006308268486212941
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "hour_sin",
+      "mean": 0.003699823010805203,
+      "std": 0.002337778536168956
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "EXEC_CHECK",
+      "feature": "protocol_ssh",
+      "mean": 0.003624309611811447,
+      "std": 0.004547014947633266
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "hour_sin",
+      "mean": 0.07525831392595922,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "source_asn_freq",
+      "mean": 0.04543242238595467,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "hassh_freq",
+      "mean": 0.023072613510851644,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "hour_cos",
+      "mean": 0.020085949645029626,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.019211747316104304,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "client_version_freq",
+      "mean": 0.016513343352132382,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "source_country_GB",
+      "mean": 0.012398699871442214,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "protocol_telnet",
+      "mean": 0.011488316139953771,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "protocol_ssh",
+      "mean": 0.009191129601410723,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "MANUAL_INTERACTIVE",
+      "feature": "duration_s",
+      "mean": 0.008848766987180842,
+      "std": NaN
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "hassh_freq",
+      "mean": 0.05188613434850501,
+      "std": 0.005948245193886801
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "client_version_freq",
+      "mean": 0.05149187756979942,
+      "std": 0.03628984399980184
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.04435174670683928,
+      "std": 0.035748518378140005
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "protocol_telnet",
+      "mean": 0.021310398285951816,
+      "std": 0.021180999190650703
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "protocol_ssh",
+      "mean": 0.016483393303241535,
+      "std": 0.012469992274656498
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "has_kex",
+      "mean": 0.015136372469547105,
+      "std": 0.01811629935783069
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "duration_s",
+      "mean": 0.012028605111227905,
+      "std": 0.007815751907521385
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "source_asn_freq",
+      "mean": 0.006112123878092291,
+      "std": 0.003791716021774268
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.005207919762881284,
+      "std": 0.006926155213626524
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "RECON_PROTOCOL_PROBE",
+      "feature": "source_country_SG",
+      "mean": 0.0036610157073584722,
+      "std": 0.005040251221386991
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "client_version_freq",
+      "mean": 0.23390590020207006,
+      "std": 0.03585223699234686
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "hassh_freq",
+      "mean": 0.09126824216906673,
+      "std": 0.02799502981956833
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "source_asn_freq",
+      "mean": 0.029132368010901407,
+      "std": 0.013736947482194157
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.02156827749910466,
+      "std": 0.023019004209573115
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "duration_s",
+      "mean": 0.018916811992210108,
+      "std": 0.007717930099323112
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "source_country_CN",
+      "mean": 0.015611806693570499,
+      "std": 0.02910362490112453
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.0145863628415988,
+      "std": 0.011679017914011073
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "hour_cos",
+      "mean": 0.008596777924370656,
+      "std": 0.00366721922888782
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "protocol_telnet",
+      "mean": 0.008165270385170346,
+      "std": 0.007486103882051101
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1098_T1136",
+      "feature": "hour_sin",
+      "mean": 0.005378635843421976,
+      "std": 0.0019349302167032331
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "client_version_freq",
+      "mean": 0.09217727526129355,
+      "std": 0.01774422339940902
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "hassh_freq",
+      "mean": 0.052868654571624346,
+      "std": 0.025625547260959065
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "source_asn_freq",
+      "mean": 0.03771565479729806,
+      "std": 0.0043171349175256555
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "min_inter_event_gap_s",
+      "mean": 0.03064423948140544,
+      "std": 0.0056741464474565784
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "mean_inter_event_gap_s",
+      "mean": 0.02906730082134316,
+      "std": 0.012993465779722596
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "hour_sin",
+      "mean": 0.027575134527622083,
+      "std": 0.013629941988078858
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "hour_cos",
+      "mean": 0.026637987927641583,
+      "std": 0.031564475226556796
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "duration_s",
+      "mean": 0.019362403452153346,
+      "std": 0.007545185836352225
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "source_country_US",
+      "mean": 0.01711527582306777,
+      "std": 0.005703736197675119
+    },
+    {
+      "design": "rolling_accept_any",
+      "class_name": "T1105",
+      "feature": "protocol_telnet",
+      "mean": 0.00905880486893923,
+      "std": 0.010910677763951177
+    }
+  ]
+}

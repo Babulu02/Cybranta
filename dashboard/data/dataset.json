@@ -1,0 +1,733 @@
+{
+  "sources": [
+    "results/audit/audit_summary.json",
+    "results/audit/sessions_per_regime.csv",
+    "results/audit/sessions_per_day.csv",
+    "results/audit/top20_sources.csv",
+    "results/audit/row_counts_vs_readme.csv"
+  ],
+  "summary_checks": {
+    "distinct_sources": {
+      "actual": 5827,
+      "readme": 5827,
+      "diff": 0
+    },
+    "distinct_net24": {
+      "actual": 4455,
+      "readme": 4455,
+      "diff": 0
+    },
+    "distinct_asns": {
+      "actual": 1043,
+      "readme": 1043,
+      "diff": 0
+    },
+    "distinct_countries": {
+      "actual": 119,
+      "readme": 119,
+      "diff": 0
+    },
+    "authenticated_sessions": {
+      "actual": 136123,
+      "readme": 136123,
+      "diff": 0
+    },
+    "sessions_with_commands": {
+      "actual": 115252,
+      "readme": 115252,
+      "diff": 0
+    },
+    "sessions_with_tunnels": {
+      "actual": 8280,
+      "readme": 8280,
+      "diff": 0
+    },
+    "cowrie_sessions": {
+      "actual": 93374,
+      "readme": 93374,
+      "diff": 0
+    },
+    "research_sessions": {
+      "actual": 107738,
+      "readme": 107738,
+      "diff": 0
+    }
+  },
+  "row_counts": [
+    {
+      "table": "sessions",
+      "actual_rows": 201112,
+      "readme_rows": 201112,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "events",
+      "actual_rows": 1394981,
+      "readme_rows": 1394981,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "commands",
+      "actual_rows": 125314,
+      "readme_rows": 125314,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "tunnels",
+      "actual_rows": 24594,
+      "readme_rows": 24594,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "injected_ssh_keys",
+      "actual_rows": 6002,
+      "readme_rows": 6002,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "policy_decisions",
+      "actual_rows": 1327406,
+      "readme_rows": 1327406,
+      "diff": 0,
+      "matches_readme": true
+    },
+    {
+      "table": "regimes",
+      "actual_rows": 7,
+      "readme_rows": 7,
+      "diff": 0,
+      "matches_readme": true
+    }
+  ],
+  "regimes": [
+    {
+      "auth_regime": "accept_any",
+      "shell_available": false,
+      "sessions": 6010,
+      "authenticated": 5051,
+      "with_commands": 0,
+      "distinct_sources": 589,
+      "share_with_commands_gt_0": 0.0
+    },
+    {
+      "auth_regime": "accept_any",
+      "shell_available": true,
+      "sessions": 67821,
+      "authenticated": 64338,
+      "with_commands": 60456,
+      "distinct_sources": 2294,
+      "share_with_commands_gt_0": 0.8914053169372318
+    },
+    {
+      "auth_regime": "random_after_failures",
+      "shell_available": true,
+      "sessions": 32758,
+      "authenticated": 752,
+      "with_commands": 138,
+      "distinct_sources": 2114,
+      "share_with_commands_gt_0": 0.004212711398742292
+    },
+    {
+      "auth_regime": "root_only_fallback",
+      "shell_available": true,
+      "sessions": 91693,
+      "authenticated": 65651,
+      "with_commands": 54654,
+      "distinct_sources": 1842,
+      "share_with_commands_gt_0": 0.5960542244228022
+    },
+    {
+      "auth_regime": "transition",
+      "shell_available": true,
+      "sessions": 2830,
+      "authenticated": 331,
+      "with_commands": 4,
+      "distinct_sources": 82,
+      "share_with_commands_gt_0": 0.0014134275618374558
+    }
+  ],
+  "sessions_per_day": [
+    {
+      "date": "2026-08-21",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 53
+    },
+    {
+      "date": "2026-08-22",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 71
+    },
+    {
+      "date": "2026-08-23",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 155
+    },
+    {
+      "date": "2026-08-24",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 422
+    },
+    {
+      "date": "2026-08-25",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 274
+    },
+    {
+      "date": "2026-08-26",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 270
+    },
+    {
+      "date": "2026-08-27",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 203
+    },
+    {
+      "date": "2026-08-28",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 224
+    },
+    {
+      "date": "2026-08-29",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 280
+    },
+    {
+      "date": "2026-08-30",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 98
+    },
+    {
+      "date": "2026-08-31",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 540
+    },
+    {
+      "date": "2026-09-01",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 530
+    },
+    {
+      "date": "2026-09-02",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 378
+    },
+    {
+      "date": "2026-09-03",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 3147
+    },
+    {
+      "date": "2026-09-04",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 5439
+    },
+    {
+      "date": "2026-09-05",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 358
+    },
+    {
+      "date": "2026-09-06",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 1507
+    },
+    {
+      "date": "2026-09-07",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 719
+    },
+    {
+      "date": "2026-09-08",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 27
+    },
+    {
+      "date": "2026-09-09",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 436
+    },
+    {
+      "date": "2026-09-10",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 427
+    },
+    {
+      "date": "2026-09-11",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 2742
+    },
+    {
+      "date": "2026-09-12",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 6725
+    },
+    {
+      "date": "2026-09-13",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 4161
+    },
+    {
+      "date": "2026-09-14",
+      "regime_label": "random_after_failures (shell=True)",
+      "sessions": 3572
+    },
+    {
+      "date": "2026-09-15",
+      "regime_label": "transition (shell=True)",
+      "sessions": 2830
+    },
+    {
+      "date": "2026-09-16",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 22943
+    },
+    {
+      "date": "2026-09-17",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 12388
+    },
+    {
+      "date": "2026-09-18",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 3354
+    },
+    {
+      "date": "2026-09-19",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 3630
+    },
+    {
+      "date": "2026-09-20",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1933
+    },
+    {
+      "date": "2026-09-21",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1785
+    },
+    {
+      "date": "2026-09-22",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 2033
+    },
+    {
+      "date": "2026-09-23",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1531
+    },
+    {
+      "date": "2026-09-24",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1406
+    },
+    {
+      "date": "2026-09-25",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 980
+    },
+    {
+      "date": "2026-09-26",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1428
+    },
+    {
+      "date": "2026-09-27",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1082
+    },
+    {
+      "date": "2026-09-28",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 2972
+    },
+    {
+      "date": "2026-09-29",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 2143
+    },
+    {
+      "date": "2026-09-30",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1805
+    },
+    {
+      "date": "2026-10-01",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 2033
+    },
+    {
+      "date": "2026-10-02",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1117
+    },
+    {
+      "date": "2026-10-03",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 2903
+    },
+    {
+      "date": "2026-10-04",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1724
+    },
+    {
+      "date": "2026-10-05",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 1774
+    },
+    {
+      "date": "2026-10-06",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 20598
+    },
+    {
+      "date": "2026-10-07",
+      "regime_label": "accept_any (shell=False)",
+      "sessions": 645
+    },
+    {
+      "date": "2026-10-07",
+      "regime_label": "root_only_fallback (shell=True)",
+      "sessions": 131
+    },
+    {
+      "date": "2026-10-08",
+      "regime_label": "accept_any (shell=False)",
+      "sessions": 710
+    },
+    {
+      "date": "2026-10-09",
+      "regime_label": "accept_any (shell=False)",
+      "sessions": 850
+    },
+    {
+      "date": "2026-10-10",
+      "regime_label": "accept_any (shell=False)",
+      "sessions": 418
+    },
+    {
+      "date": "2026-10-11",
+      "regime_label": "accept_any (shell=False)",
+      "sessions": 1261
+    },
+    {
+      "date": "2026-10-12",
+      "regime_label": "accept_any (shell=False)",
+      "sessions": 813
+    },
+    {
+      "date": "2026-10-13",
+      "regime_label": "accept_any (shell=False)",
+      "sessions": 1313
+    },
+    {
+      "date": "2026-10-13",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 1316
+    },
+    {
+      "date": "2026-10-14",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 10452
+    },
+    {
+      "date": "2026-10-15",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 717
+    },
+    {
+      "date": "2026-10-16",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 664
+    },
+    {
+      "date": "2026-10-17",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 908
+    },
+    {
+      "date": "2026-10-18",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 727
+    },
+    {
+      "date": "2026-10-19",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 769
+    },
+    {
+      "date": "2026-10-20",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 1147
+    },
+    {
+      "date": "2026-10-21",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 1830
+    },
+    {
+      "date": "2026-10-22",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 251
+    },
+    {
+      "date": "2026-10-23",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 848
+    },
+    {
+      "date": "2026-10-24",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 2610
+    },
+    {
+      "date": "2026-10-25",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 15923
+    },
+    {
+      "date": "2026-10-26",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 1331
+    },
+    {
+      "date": "2026-10-27",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 1535
+    },
+    {
+      "date": "2026-10-28",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 1033
+    },
+    {
+      "date": "2026-10-29",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 742
+    },
+    {
+      "date": "2026-10-30",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 717
+    },
+    {
+      "date": "2026-10-31",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 1280
+    },
+    {
+      "date": "2026-11-01",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 928
+    },
+    {
+      "date": "2026-11-02",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 893
+    },
+    {
+      "date": "2026-11-03",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 270
+    },
+    {
+      "date": "2026-11-04",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 267
+    },
+    {
+      "date": "2026-11-05",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 288
+    },
+    {
+      "date": "2026-11-06",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 489
+    },
+    {
+      "date": "2026-11-07",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 204
+    },
+    {
+      "date": "2026-11-08",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 19559
+    },
+    {
+      "date": "2026-11-09",
+      "regime_label": "accept_any (shell=True)",
+      "sessions": 123
+    }
+  ],
+  "top20_sources": [
+    {
+      "source_id": "SRC_46fd3ce8e0b8",
+      "sessions": 29077,
+      "with_commands": 29075,
+      "regimes": "root_only_fallback",
+      "session_share": 0.14458112892318709,
+      "cumulative_share": 0.14458112892318709
+    },
+    {
+      "source_id": "SRC_adac60714e40",
+      "sessions": 19904,
+      "with_commands": 12136,
+      "regimes": "accept_any,root_only_fallback",
+      "session_share": 0.0989697283105931,
+      "cumulative_share": 0.24355085723378017
+    },
+    {
+      "source_id": "SRC_b74f972fa5e7",
+      "sessions": 19346,
+      "with_commands": 19345,
+      "regimes": "accept_any",
+      "session_share": 0.09619515493854171,
+      "cumulative_share": 0.33974601217232187
+    },
+    {
+      "source_id": "SRC_8334a056def2",
+      "sessions": 17673,
+      "with_commands": 17670,
+      "regimes": "root_only_fallback",
+      "session_share": 0.08787640717610087,
+      "cumulative_share": 0.4276224193484227
+    },
+    {
+      "source_id": "SRC_bfbc909ba377",
+      "sessions": 14980,
+      "with_commands": 14979,
+      "regimes": "accept_any",
+      "session_share": 0.07448585862603922,
+      "cumulative_share": 0.5021082779744619
+    },
+    {
+      "source_id": "SRC_fcb76fc3559f",
+      "sessions": 10326,
+      "with_commands": 10325,
+      "regimes": "accept_any",
+      "session_share": 0.05134452444409086,
+      "cumulative_share": 0.5534528024185528
+    },
+    {
+      "source_id": "SRC_b8ce58fb9dfa",
+      "sessions": 9631,
+      "with_commands": 0,
+      "regimes": "random_after_failures,root_only_fallback,transition",
+      "session_share": 0.04788873861330999,
+      "cumulative_share": 0.6013415410318628
+    },
+    {
+      "source_id": "SRC_32a1ee87a83c",
+      "sessions": 7793,
+      "with_commands": 0,
+      "regimes": "random_after_failures",
+      "session_share": 0.0387495524881658,
+      "cumulative_share": 0.6400910935200286
+    },
+    {
+      "source_id": "SRC_ddd7b0ef3b0b",
+      "sessions": 6533,
+      "with_commands": 0,
+      "regimes": "random_after_failures,root_only_fallback,transition",
+      "session_share": 0.03248438680934007,
+      "cumulative_share": 0.6725754803293686
+    },
+    {
+      "source_id": "SRC_983fe6275741",
+      "sessions": 4881,
+      "with_commands": 0,
+      "regimes": "random_after_failures,root_only_fallback,transition",
+      "session_share": 0.024270058474879667,
+      "cumulative_share": 0.6968455388042483
+    },
+    {
+      "source_id": "SRC_e8ede3b1329a",
+      "sessions": 4034,
+      "with_commands": 0,
+      "regimes": "random_after_failures,root_only_fallback",
+      "session_share": 0.02005847487966904,
+      "cumulative_share": 0.7169040136839173
+    },
+    {
+      "source_id": "SRC_ce1825427fbf",
+      "sessions": 3176,
+      "with_commands": 2,
+      "regimes": "random_after_failures,root_only_fallback",
+      "session_share": 0.01579219539361152,
+      "cumulative_share": 0.7326962090775289
+    },
+    {
+      "source_id": "SRC_cce2ba2a4b55",
+      "sessions": 3161,
+      "with_commands": 0,
+      "regimes": "root_only_fallback,transition",
+      "session_share": 0.015717610087911213,
+      "cumulative_share": 0.74841381916544
+    },
+    {
+      "source_id": "SRC_885cc34d0eec",
+      "sessions": 1776,
+      "with_commands": 0,
+      "regimes": "accept_any,root_only_fallback",
+      "session_share": 0.008830900194916266,
+      "cumulative_share": 0.7572447193603563
+    },
+    {
+      "source_id": "SRC_779c43ec6c16",
+      "sessions": 1389,
+      "with_commands": 1387,
+      "regimes": "root_only_fallback",
+      "session_share": 0.006906599307848363,
+      "cumulative_share": 0.7641513186682046
+    },
+    {
+      "source_id": "SRC_11e654a03c9f",
+      "sessions": 1090,
+      "with_commands": 1090,
+      "regimes": "accept_any",
+      "session_share": 0.0054198655475555906,
+      "cumulative_share": 0.7695711842157602
+    },
+    {
+      "source_id": "SRC_2b33a6d89f35",
+      "sessions": 655,
+      "with_commands": 1,
+      "regimes": "random_after_failures",
+      "session_share": 0.0032568916822467084,
+      "cumulative_share": 0.772828075898007
+    },
+    {
+      "source_id": "SRC_9e6e1918c860",
+      "sessions": 616,
+      "with_commands": 3,
+      "regimes": "random_after_failures",
+      "session_share": 0.003062969887425912,
+      "cumulative_share": 0.7758910457854329
+    },
+    {
+      "source_id": "SRC_6088f826717c",
+      "sessions": 611,
+      "with_commands": 2,
+      "regimes": "random_after_failures",
+      "session_share": 0.0030381081188591433,
+      "cumulative_share": 0.7789291539042921
+    },
+    {
+      "source_id": "SRC_c71a5754e8a5",
+      "sessions": 559,
+      "with_commands": 559,
+      "regimes": "root_only_fallback",
+      "session_share": 0.002779545725764748,
+      "cumulative_share": 0.7817086996300568
+    }
+  ]
+}

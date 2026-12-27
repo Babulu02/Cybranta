@@ -1,0 +1,8 @@
+table,actual_rows,readme_rows,diff,matches_readme
+sessions,201112,201112,0,True
+events,1394981,1394981,0,True
+commands,125314,125314,0,True
+tunnels,24594,24594,0,True
+injected_ssh_keys,6002,6002,0,True
+policy_decisions,1327406,1327406,0,True
+regimes,7,7,0,True

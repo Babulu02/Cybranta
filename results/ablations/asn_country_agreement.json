@@ -1,0 +1,8 @@
+{
+  "n_distinct_asn_non_missing": 1043,
+  "n_asn_mapping_to_gt1_country": 0,
+  "pct_asn_multi_country": 0.0,
+  "max_countries_per_asn": 1,
+  "nmi_asn_country": 0.869161787693011,
+  "ari_asn_country": 0.8158140799470547
+}

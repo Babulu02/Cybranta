@@ -1,0 +1,13 @@
+{
+  "generated_utc": "2026-12-27 11:20 UTC",
+  "git_commit": "UNAVAILABLE",
+  "manifest_present": true,
+  "dataset": {
+    "name": "PHANTOMGRID SSH Honeypot Dataset 2026 (v1.1)",
+    "authors": "Sohrab Farooq, Sadaf Hina, Sadaqat Rehman",
+    "institution": "University of Salford, Manchester, United Kingdom",
+    "licence": "CC BY 4.0",
+    "doi": "DOI pending assignment (IEEE DataPort)"
+  },
+  "base_paper": "AlJuhaiman et al., Electronics 2026, 15, 2900"
+}

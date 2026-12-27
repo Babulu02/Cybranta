@@ -1,0 +1,10 @@
+base_paper_field,phantomgrid_analogue,status,reason
+data.srcip (integer),source_net24_id_freq + source_asn_freq,SUBSTITUTED,IPs are keyed pseudonyms with no numeric subnet meaning; frequency-encoded /24 and ASN replace srcip_int.
+"timestamp (hour_sin, hour_cos)","start_time -> hour_sin, hour_cos",EXACT_MATCH,Cyclical 24h sine/cosine encoding from session start_time.
+data.dstuser,"first_username (events.csv.gz, label-encoded)",ADAPTED,First username attempted in session; note username is a label-rule input for no-command sessions.
+agent.name,NO ANALOGUE (sensor_identity / auth_regime constant),NO_ANALOGUE,Single Cowrie sensor; sensor_identity and auth_regime are constant within accept_any.
+rule.firedtimes,login_attempts,ADAPTED_FLAGGED,"Closest event-count analogue, flagged because login_attempts is in LABEL_RULE_INPUT_COLS."
+GeoLocation.country_name,source_country,ADAPTED,"AS-registration country of the source ASN, NOT true IP geolocation."
+rule.mitre.technique (target 1),label (command-derived weak MITRE/behaviour),ADAPTED,7 command-bearing classes from mitre_attack_rules.yaml v2.0.0.
+rule.mitre.tactic (target 2),tactic (rules/tactic_mapping.yaml),ADAPTED,Tactical grouping mapped from command labels.
+rule.description (target 3),sub_label (DISCOVERY sub_label else label),ADAPTED,Fine-grained sub_label from session_labels.parquet.

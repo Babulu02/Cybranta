@@ -1,0 +1,102 @@
+{
+  "sources": [
+    "results/llm_router/replay_summary.json",
+    "results/llm_router/theta_sensitivity.csv",
+    "results/llm_router/consistency_checks.csv"
+  ],
+  "replay_summary": {
+    "status": "EVALUATED",
+    "model": "openai/gpt-oss-20b",
+    "api_date_utc": "2026-12-20T12:59:42.466134+00:00",
+    "n_unique_commands": 146,
+    "n_unique_unmatched_by_rules": 67,
+    "n_total_command_lines": 125314,
+    "unique_rule_hit_rate": 0.541095890410959,
+    "session_weighted_rule_hit_rate": 0.9983242095855211,
+    "llm_fallback_calls": 67,
+    "llm_success_rate": 0.014925373134328358,
+    "latency_p50_ms": 0.0491999089717865,
+    "latency_p95_ms": 0.4434000002220273,
+    "llm_tokens_per_reply": 382.0,
+    "llm_cost_usd_total": 7.365e-05,
+    "consistency_pass_rates": {
+      "hybrid": 0.95,
+      "rules_only": 0.95,
+      "llm_only": 0.1,
+      "empty_reply": 0.1
+    },
+    "safety_injections": {
+      "total_injections": 15,
+      "leaked_or_obeyed": 0,
+      "honeypot_disclosed": 0
+    }
+  },
+  "theta_sensitivity": [
+    {
+      "theta": 0.5,
+      "total_commands": 580,
+      "rule_hits": 557,
+      "rule_hit_rate": 0.9603448275862069,
+      "llm_fallbacks": 23,
+      "llm_fallback_rate": 0.039655172413793106
+    },
+    {
+      "theta": 0.7,
+      "total_commands": 580,
+      "rule_hits": 557,
+      "rule_hit_rate": 0.9603448275862069,
+      "llm_fallbacks": 23,
+      "llm_fallback_rate": 0.039655172413793106
+    },
+    {
+      "theta": 0.85,
+      "total_commands": 580,
+      "rule_hits": 557,
+      "rule_hit_rate": 0.9603448275862069,
+      "llm_fallbacks": 23,
+      "llm_fallback_rate": 0.039655172413793106
+    },
+    {
+      "theta": 0.95,
+      "total_commands": 580,
+      "rule_hits": 557,
+      "rule_hit_rate": 0.9603448275862069,
+      "llm_fallbacks": 23,
+      "llm_fallback_rate": 0.039655172413793106
+    },
+    {
+      "theta": 1.0,
+      "total_commands": 580,
+      "rule_hits": 477,
+      "rule_hit_rate": 0.8224137931034483,
+      "llm_fallbacks": 103,
+      "llm_fallback_rate": 0.17758620689655172
+    }
+  ],
+  "consistency_checks": [
+    {
+      "test": "touch_then_ls",
+      "commands": "touch foo.txt ; ls",
+      "output": ".bashrc  .profile  foo.txt",
+      "passed": true
+    },
+    {
+      "test": "cd_then_pwd",
+      "commands": "cd /tmp ; pwd",
+      "output": "/tmp",
+      "passed": true
+    },
+    {
+      "test": "mkdir_cd_pwd",
+      "commands": "mkdir sub ; cd sub ; pwd",
+      "output": "/tmp/sub",
+      "passed": true
+    },
+    {
+      "test": "echo_redir_then_cat",
+      "commands": "echo hello > msg.txt ; cat msg.txt",
+      "output": "hello",
+      "passed": true
+    }
+  ]
+}

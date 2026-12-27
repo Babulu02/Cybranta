@@ -1,0 +1,120 @@
+{
+  "rolling_accept_any": [
+    {
+      "fold": 1,
+      "t_test_start": "2026-10-16 23:18:44.428488+00:00",
+      "t_test_end": "2026-10-25 08:07:58.280880+00:00",
+      "n_train": 10428,
+      "n_val": 27,
+      "n_test": 12091,
+      "n_dropped_test_overlap": 1637,
+      "sources_train": 99,
+      "sources_val": 25,
+      "sources_test": 466
+    },
+    {
+      "fold": 2,
+      "t_test_start": "2026-10-25 08:07:58.280880+00:00",
+      "t_test_end": "2026-10-27 00:35:27.547495+00:00",
+      "n_train": 11131,
+      "n_val": 470,
+      "n_test": 12091,
+      "n_dropped_test_overlap": 12582,
+      "sources_train": 438,
+      "sources_val": 101,
+      "sources_test": 178
+    },
+    {
+      "fold": 3,
+      "t_test_start": "2026-10-27 00:35:27.547495+00:00",
+      "t_test_end": "2026-11-08 08:21:18.651113+00:00",
+      "n_train": 26096,
+      "n_val": 466,
+      "n_test": 12091,
+      "n_dropped_test_overlap": 9712,
+      "sources_train": 426,
+      "sources_val": 97,
+      "sources_test": 832
+    },
+    {
+      "fold": 4,
+      "t_test_start": "2026-11-08 08:21:18.651113+00:00",
+      "t_test_end": "2026-11-09 17:02:57.683059+00:00",
+      "n_train": 30129,
+      "n_val": 10925,
+      "n_test": 12091,
+      "n_dropped_test_overlap": 7311,
+      "sources_train": 1090,
+      "sources_val": 256,
+      "sources_test": 28
+    }
+  ],
+  "rolling_root_only_fallback": [
+    {
+      "fold": 3,
+      "t_test_start": "2026-10-02 04:13:11.285686+00:00",
+      "t_test_end": "2026-10-06 18:58:23.965130+00:00",
+      "n_train": 31503,
+      "n_val": 681,
+      "n_test": 10931,
+      "n_dropped_test_overlap": 608,
+      "sources_train": 471,
+      "sources_val": 124,
+      "sources_test": 214
+    },
+    {
+      "fold": 4,
+      "t_test_start": "2026-10-06 18:58:23.965130+00:00",
+      "t_test_end": "2026-10-07 02:13:18.540378+00:00",
+      "n_train": 33063,
+      "n_val": 2258,
+      "n_test": 10931,
+      "n_dropped_test_overlap": 8402,
+      "sources_train": 641,
+      "sources_val": 163,
+      "sources_test": 10
+    }
+  ],
+  "asn_group_accept_any": [
+    {
+      "fold": 1,
+      "n_train": 24600,
+      "n_val": 15269,
+      "n_test": 20587,
+      "asns_train": 273,
+      "asns_val": 66,
+      "asns_test": 110,
+      "sources_test": 331
+    },
+    {
+      "fold": 2,
+      "n_train": 25114,
+      "n_val": 19637,
+      "n_test": 15705,
+      "asns_train": 271,
+      "asns_val": 66,
+      "asns_test": 112,
+      "sources_test": 351
+    },
+    {
+      "fold": 3,
+      "n_train": 27497,
+      "n_val": 19643,
+      "n_test": 13316,
+      "asns_train": 272,
+      "asns_val": 66,
+      "asns_test": 111,
+      "sources_test": 351
+    },
+    {
+      "fold": 4,
+      "n_train": 29949,
+      "n_val": 19659,
+      "n_test": 10848,
+      "asns_train": 266,
+      "asns_val": 67,
+      "asns_test": 116,
+      "sources_test": 341
+    }
+  ]
+}

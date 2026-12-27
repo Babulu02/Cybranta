@@ -1,0 +1,73 @@
+{
+  "root_only_fallback": {
+    "t_val_cut": "2026-09-23 03:34:51.877009+00:00",
+    "t_test_cut": "2026-10-02 18:50:19.614204+00:00",
+    "n_total": 91693,
+    "n_train": 41184,
+    "n_val": 11936,
+    "n_test": 27508,
+    "n_dropped_test_overlap": 4504,
+    "n_dropped_val_overlap": 6561,
+    "n_sources_train": 483,
+    "n_sources_val": 848,
+    "n_sources_test": 511,
+    "train_labels": {
+      "liveness_probe": 29076,
+      "auth_failed": 9289,
+      "auth_no_cmd": 2076,
+      "persistence_hijack": 731,
+      "system_recon": 12
+    },
+    "val_labels": {
+      "auth_failed": 7434,
+      "auth_no_cmd": 2257,
+      "persistence_hijack": 1961,
+      "system_recon": 201,
+      "liveness_probe": 80,
+      "other_rare": 3
+    },
+    "test_labels": {
+      "liveness_probe": 20693,
+      "auth_failed": 4851,
+      "auth_no_cmd": 894,
+      "persistence_hijack": 876,
+      "system_recon": 194
+    }
+  },
+  "accept_any": {
+    "t_val_cut": "2026-10-25 11:08:43.819025+00:00",
+    "t_test_cut": "2026-10-27 12:31:14.343813+00:00",
+    "n_total": 67821,
+    "n_train": 12834,
+    "n_val": 5705,
+    "n_test": 27128,
+    "n_dropped_test_overlap": 12169,
+    "n_dropped_val_overlap": 9985,
+    "n_sources_train": 753,
+    "n_sources_val": 219,
+    "n_sources_test": 1322,
+    "train_labels": {
+      "liveness_probe": 10326,
+      "auth_no_cmd": 767,
+      "system_recon": 689,
+      "auth_failed": 667,
+      "persistence_hijack": 381,
+      "other_rare": 4
+    },
+    "val_labels": {
+      "liveness_probe": 5158,
+      "auth_no_cmd": 275,
+      "persistence_hijack": 137,
+      "auth_failed": 128,
+      "system_recon": 7
+    },
+    "test_labels": {
+      "liveness_probe": 19431,
+      "system_recon": 2851,
+      "auth_no_cmd": 2168,
+      "auth_failed": 1628,
+      "persistence_hijack": 1040,
+      "other_rare": 10
+    }
+  }
+}

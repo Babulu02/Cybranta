@@ -1,0 +1,1427 @@
+{
+    "type": "bundle",
+    "id": "bundle--65882acc-748d-497e-aa46-d970b9354488",
+    "objects": [
+        {
+            "type": "marking-definition",
+            "spec_version": "2.1",
+            "id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9",
+            "created": "2017-01-20T00:00:00.000Z",
+            "definition_type": "tlp",
+            "name": "TLP:WHITE",
+            "definition": {
+                "tlp": "white"
+            }
+        },
+        {
+            "type": "identity",
+            "spec_version": "2.1",
+            "id": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Cascaded Triage Project",
+            "description": "Research project analyzing PHANTOMGRID SSH Honeypot Dataset 2026 v1.1 (CC BY 4.0). Source IPs are keyed pseudonyms and omitted from STIX exports.",
+            "identity_class": "organization",
+            "confidence": 100,
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--3d3229f4-0525-4360-a415-150fa847a0b5",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "MITRE ATT&CK T1059: Command and Scripting Interpreter",
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1059/",
+                    "external_id": "T1059"
+                }
+            ],
+            "confidence": 100,
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--8939043f-978a-4361-ae54-087b9ce55f77",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 5 (T1059) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "confidence": 100,
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 903,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 903
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 162,
+                "8": 142,
+                "13": 166
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--1096d4c9-e2be-49f4-9da5-23a339f88fa5",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--8939043f-978a-4361-ae54-087b9ce55f77",
+            "target_ref": "attack-pattern--3d3229f4-0525-4360-a415-150fa847a0b5",
+            "confidence": 100,
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--9c6115db-86fb-407b-8f70-060f90c06a87",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 5 (T1059, n=903)",
+            "context": "suspicious-activity",
+            "object_refs": [
+                "attack-pattern--3d3229f4-0525-4360-a415-150fa847a0b5",
+                "indicator--8939043f-978a-4361-ae54-087b9ce55f77",
+                "relationship--1096d4c9-e2be-49f4-9da5-23a339f88fa5"
+            ],
+            "confidence": 100,
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 903,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "attack-pattern",
+            "spec_version": "2.1",
+            "id": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "MITRE ATT&CK T1082: System Information Discovery",
+            "confidence": 0,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/techniques/T1082/",
+                    "external_id": "T1082"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--90f0c30f-bcd6-4b02-ad89-522dd3836fe3",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 63 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 718,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 718
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 76,
+                "8": 323,
+                "9": 319
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--919b05ec-5dd5-4e78-be28-689fa8ca3d86",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--90f0c30f-bcd6-4b02-ad89-522dd3836fe3",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--224e150d-5e3d-4436-b3e8-bc8d5c7af00d",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 63 (T1082_T1083_T1087, n=718)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--90f0c30f-bcd6-4b02-ad89-522dd3836fe3",
+                "relationship--919b05ec-5dd5-4e78-be28-689fa8ca3d86"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 718,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--be7d963e-9098-4fee-a06f-a9d314b74797",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 96 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 575,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 575
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 304,
+                "8": 125,
+                "9": 83
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--82940f3b-44e6-4fda-8fc5-141e24082650",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--be7d963e-9098-4fee-a06f-a9d314b74797",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--9c596117-3ca5-43a6-9d73-120e5fd2b1b5",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 96 (T1082_T1083_T1087, n=575)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--be7d963e-9098-4fee-a06f-a9d314b74797",
+                "relationship--82940f3b-44e6-4fda-8fc5-141e24082650"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 575,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a1fa5dad-8261-46dd-b660-3375eabc5727",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 103 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 504,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 504
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "6": 179,
+                "7": 245,
+                "8": 62
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--31be8ece-b740-4725-8e6a-37f2ce20ec40",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--a1fa5dad-8261-46dd-b660-3375eabc5727",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--7a7afdd5-e61a-4805-a8a5-686993198608",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 103 (T1082_T1083_T1087, n=504)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--a1fa5dad-8261-46dd-b660-3375eabc5727",
+                "relationship--31be8ece-b740-4725-8e6a-37f2ce20ec40"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 504,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--46f73387-68c8-4d7e-acaa-6f6a35976969",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 7 (T1059) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "confidence": 100,
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 418,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 418
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 96,
+                "8": 86,
+                "9": 79
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--90d3f678-b8bb-46a0-90e7-b95b3af79bf4",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--46f73387-68c8-4d7e-acaa-6f6a35976969",
+            "target_ref": "attack-pattern--3d3229f4-0525-4360-a415-150fa847a0b5",
+            "confidence": 100,
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--a003776b-0e05-4c80-a246-79d8f875d2ee",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 7 (T1059, n=418)",
+            "context": "suspicious-activity",
+            "object_refs": [
+                "attack-pattern--3d3229f4-0525-4360-a415-150fa847a0b5",
+                "indicator--46f73387-68c8-4d7e-acaa-6f6a35976969",
+                "relationship--90d3f678-b8bb-46a0-90e7-b95b3af79bf4"
+            ],
+            "confidence": 100,
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 418,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e660a000-47d3-4a68-9e2c-9687a4661ec9",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 60 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 405,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 405
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 132,
+                "8": 149,
+                "9": 120
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--1ee542c7-f163-42f9-a2cf-e73b03ce6a46",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--e660a000-47d3-4a68-9e2c-9687a4661ec9",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--c145a088-4007-4efd-875c-9e5755ca97b4",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 60 (T1082_T1083_T1087, n=405)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--e660a000-47d3-4a68-9e2c-9687a4661ec9",
+                "relationship--1ee542c7-f163-42f9-a2cf-e73b03ce6a46"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 405,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--149dbdd8-364c-4103-8cd7-b19919f6d4bb",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 111 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 343,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 343
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "6": 244,
+                "7": 90,
+                "8": 7
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--f51c0fe2-d755-4591-90d8-b71e26ba449a",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--149dbdd8-364c-4103-8cd7-b19919f6d4bb",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--e31b3136-04ad-45a0-9806-09aca1243df7",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 111 (T1082_T1083_T1087, n=343)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--149dbdd8-364c-4103-8cd7-b19919f6d4bb",
+                "relationship--f51c0fe2-d755-4591-90d8-b71e26ba449a"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 343,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--92e68d24-5754-4199-8a90-c0560b4b9e90",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 37 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 333,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 333
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 95,
+                "8": 42,
+                "9": 117
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--eacf6de3-d2d2-44d4-be3f-d1df9ce884ab",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--92e68d24-5754-4199-8a90-c0560b4b9e90",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--efa93a80-a458-454a-bcf0-7c8ff96178eb",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 37 (T1082_T1083_T1087, n=333)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--92e68d24-5754-4199-8a90-c0560b4b9e90",
+                "relationship--eacf6de3-d2d2-44d4-be3f-d1df9ce884ab"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 333,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a096fd63-26c6-415f-b19b-69c51ed7aef5",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 247 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 280,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 280
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "9": 13,
+                "10": 167,
+                "11": 100
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--48d1ed39-a681-478d-951e-358f96713322",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--a096fd63-26c6-415f-b19b-69c51ed7aef5",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--2784d5ed-75b2-413a-9d73-1a4081c6e0c5",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 247 (T1082_T1083_T1087, n=280)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--a096fd63-26c6-415f-b19b-69c51ed7aef5",
+                "relationship--48d1ed39-a681-478d-951e-358f96713322"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 280,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a24fabad-b163-4027-8830-fe803c1155c1",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 6 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 260,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 260
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 82,
+                "9": 70,
+                "10": 37
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--30a09710-8cba-4c31-985e-27d9214ad2be",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--a24fabad-b163-4027-8830-fe803c1155c1",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--a9a25a5d-bba2-4e09-8642-6e24f43fd309",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 6 (T1082_T1083_T1087, n=260)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--a24fabad-b163-4027-8830-fe803c1155c1",
+                "relationship--30a09710-8cba-4c31-985e-27d9214ad2be"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 260,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--c284683b-81b9-41e4-8dc7-c341a8989f0b",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 168 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 227,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 227
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "6": 30,
+                "7": 81,
+                "8": 43
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--f3cae895-4398-48ec-a828-cd3813877ccc",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--c284683b-81b9-41e4-8dc7-c341a8989f0b",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--037ff4eb-e88c-4d4b-b089-ee65dffdc008",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 168 (T1082_T1083_T1087, n=227)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--c284683b-81b9-41e4-8dc7-c341a8989f0b",
+                "relationship--f3cae895-4398-48ec-a828-cd3813877ccc"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 227,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--c34f480f-b20e-4397-84d0-b9258ac066c9",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 77 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 164,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 164
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 11,
+                "8": 73,
+                "9": 80
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--659eb0ab-d2c7-4810-ba65-0638c31e5135",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--c34f480f-b20e-4397-84d0-b9258ac066c9",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--78116e30-a568-4fec-8383-7422ebdf21dd",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 77 (T1082_T1083_T1087, n=164)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--c34f480f-b20e-4397-84d0-b9258ac066c9",
+                "relationship--659eb0ab-d2c7-4810-ba65-0638c31e5135"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 164,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--75ee8c24-4d08-4308-a86f-6b1c75cbe694",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 105 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 156,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 156
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 31,
+                "10": 38,
+                "11": 33
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--fbc511c8-a491-46af-9f5a-5d5863efdfd7",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--75ee8c24-4d08-4308-a86f-6b1c75cbe694",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--6c192478-b61c-40f5-81f7-17d11d4109e6",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 105 (T1082_T1083_T1087, n=156)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--75ee8c24-4d08-4308-a86f-6b1c75cbe694",
+                "relationship--fbc511c8-a491-46af-9f5a-5d5863efdfd7"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 156,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--dcf1f7c5-6bc7-4e46-bc94-8e54b206e96c",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 70 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 155,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 155
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 22,
+                "8": 61,
+                "9": 72
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--9a4551d8-a435-46df-8def-75e1bab33b72",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--dcf1f7c5-6bc7-4e46-bc94-8e54b206e96c",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--1ae9f233-8f90-4b47-82c6-8f2c8cbb50fb",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 70 (T1082_T1083_T1087, n=155)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--dcf1f7c5-6bc7-4e46-bc94-8e54b206e96c",
+                "relationship--9a4551d8-a435-46df-8def-75e1bab33b72"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 155,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--88072412-3da0-4590-a63a-9c130cb20070",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 197 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 152,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 152
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "12": 51,
+                "13": 101
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--b06d8c01-8f4e-49e6-b98e-2efe92842bcb",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--88072412-3da0-4590-a63a-9c130cb20070",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--fa0ab096-7af3-4782-a97b-5ad525882f5b",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 197 (T1082_T1083_T1087, n=152)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--88072412-3da0-4590-a63a-9c130cb20070",
+                "relationship--b06d8c01-8f4e-49e6-b98e-2efe92842bcb"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 152,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e394c5a0-4ed8-43ab-8735-5b3d47c98d87",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 38 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 139,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 139
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 37,
+                "9": 39,
+                "10": 24
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--e0e3e7a8-08c8-49f2-bcc2-636a5b036aee",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--e394c5a0-4ed8-43ab-8735-5b3d47c98d87",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--d84008d1-19fc-4fae-98bb-273e71974f38",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 38 (T1082_T1083_T1087, n=139)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--e394c5a0-4ed8-43ab-8735-5b3d47c98d87",
+                "relationship--e0e3e7a8-08c8-49f2-bcc2-636a5b036aee"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 139,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e7b75818-fdd1-460e-85cf-f69b632eb121",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 98 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 127,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 127
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "6": 119,
+                "7": 7,
+                "8": 1
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--7decc922-476b-48b9-a0af-851faa2e2ee1",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--e7b75818-fdd1-460e-85cf-f69b632eb121",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--4a538d38-89a6-4bc1-a144-b8290ddeb48a",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 98 (T1082_T1083_T1087, n=127)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--e7b75818-fdd1-460e-85cf-f69b632eb121",
+                "relationship--7decc922-476b-48b9-a0af-851faa2e2ee1"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 127,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--9883c92a-9458-4c81-9693-036811971f1b",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 9 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 126,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 126
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "7": 38,
+                "8": 23,
+                "9": 34
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--c6c097a4-2fa8-4d13-b9ad-50abafcc1b98",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--9883c92a-9458-4c81-9693-036811971f1b",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--e2e41f4f-8bfd-4d8e-9053-b0548610f9d2",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 9 (T1082_T1083_T1087, n=126)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--9883c92a-9458-4c81-9693-036811971f1b",
+                "relationship--c6c097a4-2fa8-4d13-b9ad-50abafcc1b98"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 126,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--1bcde999-2881-457d-8c75-2c594f7ccf8a",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 102 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 115,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 115
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "8": 25,
+                "9": 90
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--c648398f-8514-4622-baed-266a8ba420b8",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--1bcde999-2881-457d-8c75-2c594f7ccf8a",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--7c85d308-1863-463b-bb7f-486746044a35",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 102 (T1082_T1083_T1087, n=115)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--1bcde999-2881-457d-8c75-2c594f7ccf8a",
+                "relationship--c648398f-8514-4622-baed-266a8ba420b8"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 115,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--eac11dc1-f5ad-4fe0-8686-82e382ddc4e5",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "Cluster 79 (T1082_T1083_T1087) Top ASN 3329",
+            "pattern": "[autonomous-system:number = 3329]",
+            "confidence": 0,
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-12-19T17:30:00Z",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 112,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ],
+            "x_phantomgrid_note": "Keyed pseudonymised dataset; source IPs omitted; AS country from iptoasn.com.",
+            "x_phantomgrid_top_countries": {
+                "GR": 112
+            },
+            "x_phantomgrid_top_hours_utc": {
+                "6": 9,
+                "8": 9,
+                "9": 93
+            }
+        },
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--d6d9f75e-24dc-4a3a-9c16-df9c85c10892",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "relationship_type": "indicates",
+            "source_ref": "indicator--eac11dc1-f5ad-4fe0-8686-82e382ddc4e5",
+            "confidence": 0,
+            "target_ref": "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ]
+        },
+        {
+            "type": "grouping",
+            "spec_version": "2.1",
+            "id": "grouping--85482b0a-58f7-4ce3-9293-6e3a2db08a08",
+            "created_by_ref": "identity--c82719ba-3558-4c3f-be1f-dd4d3f5ec44c",
+            "created": "2026-12-19T17:30:00.000Z",
+            "modified": "2026-12-19T17:30:00.000Z",
+            "name": "PHANTOMGRID Residual Cluster 79 (T1082_T1083_T1087, n=112)",
+            "context": "suspicious-activity",
+            "confidence": 0,
+            "object_refs": [
+                "attack-pattern--921bf163-ab91-4f47-91be-2fa32a4664e0",
+                "indicator--eac11dc1-f5ad-4fe0-8686-82e382ddc4e5",
+                "relationship--d6d9f75e-24dc-4a3a-9c16-df9c85c10892"
+            ],
+            "object_marking_refs": [
+                "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+            ],
+            "x_phantomgrid_cluster_size": 112,
+            "x_phantomgrid_hassh": [
+                "01ca35584ad5a1b66cf6a9846b5b2821"
+            ]
+        }
+    ]
+}
